@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Siddhi Caterers — Luxury Wedding & Event Catering Pune | Premium catering for weddings, corporate events, birthday parties since 2008">
+<meta name="keywords" content="luxury catering pune, wedding caterers pune, event management pune, best caterers maharashtra, corporate catering pune">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Cinzel:wght@400;500;600;700;900&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C9A84C;--gold-light:#E8C96A;--gold-pale:#F5E6B8;--gold-dark:#8B6914;
+  --black:#0A0804;--black-deep:#050402;--black-mid:#0D0A06;
+  --purple:#2D0A5C;--purple-light:#4A1080;--purple-glow:#7B2FBE;--purple-soft:#6B21A8;
+  --white:#FDFAF4;--cream:#F7F0E0;--ivory:#EDE8D8;
+  --glass:rgba(255,255,255,0.03);--glass2:rgba(255,255,255,0.06);
+  --glass-border:rgba(201,168,76,0.2);--glass-border-hover:rgba(201,168,76,0.5);
+  --text-muted:rgba(253,250,244,0.55);--text-dim:rgba(253,250,244,0.35);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--black-deep);color:var(--white);font-family:'Montserrat',sans-serif;cursor:none;overflow-x:hidden;line-height:1.6}
+/* CUSTOM CURSOR */
+.cursor{position:fixed;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width 0.2s,height 0.2s,opacity 0.2s;mix-blend-mode:difference;top:0;left:0}
+.cursor-ring{position:fixed;width:34px;height:34px;border:1px solid rgba(201,168,76,0.7);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:left 0.12s ease,top 0.12s ease,width 0.3s,height 0.3s;top:0;left:0}
+body:hover .cursor,body:hover .cursor-ring{opacity:1}
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:#050402}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--purple),var(--gold));border-radius:2px}
+/* TYPOGRAPHY */
+.cinzel{font-family:'Cinzel',serif}
+.cormorant{font-family:'Cormorant Garamond',serif}
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:1000;padding:22px 6%;display:flex;align-items:center;justify-content:space-between;transition:all 0.5s cubic-bezier(0.4,0,0.2,1);border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(5,4,2,0.96);border-bottom-color:var(--glass-border);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:14px 6%}
+.nav-logo{display:flex;flex-direction:column;gap:1px;text-decoration:none;cursor:pointer}
+.nav-logo-main{font-family:'Cinzel',serif;font-size:20px;letter-spacing:5px;color:var(--gold);line-height:1}
+.nav-logo-sub{font-size:8px;letter-spacing:9px;color:rgba(201,168,76,0.65);font-family:'Montserrat',sans-serif;font-weight:300;text-transform:uppercase}
+.nav-links{display:flex;gap:28px;list-style:none;align-items:center}
+.nav-links a{color:rgba(253,250,244,0.7);text-decoration:none;font-size:10px;letter-spacing:3px;font-weight:500;text-transform:uppercase;transition:color 0.3s;font-family:'Montserrat',sans-serif;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width 0.3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:10px 22px;font-size:9px;letter-spacing:3px;font-weight:600;cursor:pointer;transition:all 0.35s;font-family:'Montserrat',sans-serif;text-transform:uppercase;position:relative;overflow:hidden}
+.nav-cta::after{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-101%);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);z-index:-1}
+.nav-cta:hover{color:var(--black)}
+.nav-cta:hover::after{transform:translateX(0)}
+/* HERO */
+.hero{position:relative;height:100vh;min-height:680px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:
+  radial-gradient(ellipse 70% 70% at 15% 50%,rgba(45,10,92,0.7) 0%,transparent 60%),
+  radial-gradient(ellipse 50% 60% at 85% 15%,rgba(123,47,190,0.35) 0%,transparent 55%),
+  radial-gradient(ellipse 60% 50% at 65% 85%,rgba(201,168,76,0.12) 0%,transparent 55%),
+  linear-gradient(160deg,#050402 0%,#0C0610 35%,#090606 65%,#050402 100%)}
+.hero-grain{position:absolute;inset:0;opacity:0.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");background-size:200px 200px}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black 20%,transparent 80%)}
+.hero-orb1{position:absolute;width:500px;height:500px;border-radius:50%;background:rgba(45,10,92,0.5);filter:blur(90px);top:-15%;right:-8%;animation:floatOrb 9s ease-in-out infinite}
+.hero-orb2{position:absolute;width:350px;height:350px;border-radius:50%;background:rgba(201,168,76,0.08);filter:blur(70px);bottom:5%;left:-6%;animation:floatOrb 11s ease-in-out infinite 5s}
+.hero-orb3{position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(123,47,190,0.25);filter:blur(50px);top:40%;left:30%;animation:floatOrb 7s ease-in-out infinite 2s}
+@keyframes floatOrb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-25px) scale(1.06)}}
+.hero-content{position:relative;text-align:center;z-index:2;padding:0 24px;max-width:960px;animation:heroReveal 1.2s cubic-bezier(0.4,0,0.2,1) forwards;opacity:0;transform:translateY(28px)}
+@keyframes heroReveal{to{opacity:1;transform:translateY(0)}}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:16px;border:1px solid rgba(201,168,76,0.3);padding:8px 24px;font-size:9px;letter-spacing:7px;color:rgba(201,168,76,0.8);margin-bottom:36px;font-family:'Montserrat',sans-serif;text-transform:uppercase;backdrop-filter:blur(10px);background:rgba(201,168,76,0.04)}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'◆';font-size:6px;color:var(--gold)}
+.hero-h1{font-family:'Cinzel',serif;font-size:clamp(52px,9vw,110px);font-weight:700;line-height:0.85;letter-spacing:6px;color:var(--white);margin-bottom:4px;text-shadow:0 0 60px rgba(201,168,76,0.25)}
+.hero-h1-italic{font-family:'Cormorant Garamond',serif;font-size:clamp(56px,10vw,120px);font-weight:300;font-style:italic;color:var(--gold);display:block;line-height:1;letter-spacing:2px;text-shadow:0 0 80px rgba(201,168,76,0.3)}
+.hero-tagline{font-size:10px;letter-spacing:8px;color:rgba(253,250,244,0.4);text-transform:uppercase;margin:28px 0 52px;font-weight:400}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--gold);color:var(--black);padding:16px 44px;font-size:10px;letter-spacing:3px;font-weight:700;border:none;cursor:pointer;font-family:'Montserrat',sans-serif;text-transform:uppercase;transition:all 0.35s;position:relative;overflow:hidden}
+.btn-primary::before{content:'';position:absolute;inset:0;background:var(--gold-light);transform:translateX(-101%);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1)}
+.btn-primary:hover::before{transform:translateX(0)}
+.btn-primary span{position:relative;z-index:1}
+.btn-secondary{background:transparent;color:var(--white);padding:16px 44px;font-size:10px;letter-spacing:3px;font-weight:500;border:1px solid rgba(253,250,244,0.25);cursor:pointer;font-family:'Montserrat',sans-serif;text-transform:uppercase;transition:all 0.35s}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold)}
+.hero-scroll{position:absolute;bottom:36px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;animation:heroReveal 1.5s 0.5s forwards;opacity:0}
+.hero-scroll-text{font-size:8px;letter-spacing:5px;color:rgba(201,168,76,0.5);text-transform:uppercase}
+.scroll-bar{width:1px;height:52px;background:linear-gradient(180deg,var(--gold) 0%,transparent 100%);animation:scrollPulse 2.2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:0.35;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.15)}}
+/* SECTIONS */
+.section{padding:110px 6%}
+.section-sm{padding:70px 6%}
+.section-header{text-align:center;margin-bottom:72px}
+.eyebrow{display:block;font-size:9px;letter-spacing:8px;color:var(--gold);text-transform:uppercase;margin-bottom:18px;font-weight:500}
+.section-title{font-family:'Cinzel',serif;font-size:clamp(30px,4.5vw,52px);font-weight:600;line-height:1.05;color:var(--white);margin-bottom:0}
+.section-title em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold);font-weight:400}
+.ornament{display:flex;align-items:center;gap:18px;justify-content:center;margin-top:28px}
+.ornament::before,.ornament::after{content:'';flex:0 0 80px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.diamond{width:7px;height:7px;border:1px solid var(--gold);transform:rotate(45deg)}
+/* GLASS CARDS */
+.glass-card{background:rgba(255,255,255,0.025);border:1px solid var(--glass-border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:all 0.4s cubic-bezier(0.4,0,0.2,1);position:relative;overflow:hidden}
+.glass-card::before{content:'';position:absolute;inset:0;background:linear-gradient(145deg,rgba(201,168,76,0.07) 0%,transparent 55%);opacity:0;transition:opacity 0.4s}
+.glass-card:hover{border-color:rgba(201,168,76,0.45);transform:translateY(-5px);box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 40px rgba(201,168,76,0.08)}
+.glass-card:hover::before{opacity:1}
+/* SERVICES */
+.services-bg{background:linear-gradient(180deg,var(--black-deep) 0%,var(--black-mid) 50%,var(--black-deep) 100%)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;max-width:1200px;margin:0 auto}
+.service-card{padding:44px 32px;text-align:center}
+.service-icon-wrap{width:72px;height:72px;background:linear-gradient(135deg,rgba(201,168,76,0.12),rgba(45,10,92,0.3));border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:32px;transition:all 0.4s}
+.glass-card:hover .service-icon-wrap{background:linear-gradient(135deg,rgba(201,168,76,0.2),rgba(45,10,92,0.4));border-color:rgba(201,168,76,0.5)}
+.service-title{font-family:'Cinzel',serif;font-size:16px;letter-spacing:1px;color:var(--gold-light);margin-bottom:14px}
+.service-desc{font-size:12px;line-height:2;color:var(--text-muted);letter-spacing:0.3px}
+.service-line{width:36px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:20px auto 0}
+/* STATS */
+.stats-band{background:linear-gradient(135deg,rgba(45,10,92,0.5) 0%,rgba(201,168,76,0.06) 50%,rgba(45,10,92,0.3) 100%);border-top:1px solid var(--glass-border);border-bottom:1px solid var(--glass-border)}
+.stats-inner{display:grid;grid-template-columns:repeat(4,1fr);max-width:1100px;margin:0 auto}
+.stat-box{padding:60px 32px;text-align:center;border-right:1px solid rgba(201,168,76,0.12);position:relative; overflow: hidden;}
+.stat-box:last-child{border-right:none}
+.stat-num{font-family:'Cinzel',serif;font-size:clamp(40px,5vw,60px);font-weight:700;color:var(--gold);display:block;line-height:1;text-shadow:0 0 30px rgba(201,168,76,0.35)}
+.stat-lbl{font-size:9px;letter-spacing:4px;color:var(--text-dim);text-transform:uppercase;display:block;margin-top:10px;font-weight:400}
+/* GALLERY */
+.gallery-section{background:linear-gradient(180deg,var(--black-deep) 0%,rgba(45,10,92,0.08) 50%,var(--black-deep) 100%)}
+.gallery-filters{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:48px}
+.filter-btn{padding:9px 22px;font-size:9px;letter-spacing:3px;text-transform:uppercase;background:none;border:1px solid var(--glass-border);color:var(--text-muted);cursor:pointer;font-family:'Montserrat',sans-serif;transition:all 0.3s}
+.filter-btn.active,.filter-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.06)}
+.gallery-masonry{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:12px;max-width:1200px;margin:0 auto}
+.g-item{position:relative;overflow:hidden;cursor:pointer;background:var(--black-mid)}
+.g-item:first-child{grid-row:span 2}
+.g-face{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;transition:transform 0.6s cubic-bezier(0.4,0,0.2,1)}
+.g-item:hover .g-face{transform:scale(1.07)}
+.g-face-emoji{font-size:52px;filter:drop-shadow(0 0 20px rgba(201,168,76,0.5))}
+.g-item:first-child .g-face-emoji{font-size:88px}
+.g-face-label{font-size:10px;letter-spacing:4px;color:rgba(253,250,244,0.5);text-transform:uppercase;font-family:'Montserrat',sans-serif}
+.g-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(5,4,2,0.9) 100%);opacity:0;transition:opacity 0.4s;display:flex;align-items:flex-end;padding:24px}
+.g-item:hover .g-overlay{opacity:1}
+.g-overlay-text{font-family:'Cinzel',serif;font-size:14px;color:var(--gold-light);letter-spacing:2px}
+/* PACKAGES */
+.packages-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:24px;max-width:1150px;margin:0 auto}
+.pkg-card{padding:52px 36px;text-align:center;position:relative}
+.pkg-card.featured{border-color:rgba(201,168,76,0.5);background:rgba(201,168,76,0.04)}
+.pkg-card.featured::after{content:'';position:absolute;inset:-1px;border:1px solid rgba(201,168,76,0.4);pointer-events:none}
+.pkg-badge-wrap{position:absolute;top:-1px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.pkg-badge{display:inline-block;background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-dark));color:var(--black);padding:6px 28px;font-size:8px;letter-spacing:4px;font-weight:700;text-transform:uppercase;font-family:'Montserrat',sans-serif}
+.pkg-tier{font-size:8px;letter-spacing:7px;color:rgba(201,168,76,0.6);text-transform:uppercase;display:block;margin-bottom:10px}
+.pkg-name{font-family:'Cinzel',serif;font-size:30px;font-weight:600;color:var(--white);margin-bottom:28px;letter-spacing:2px}
+.pkg-price-wrap{margin-bottom:8px}
+.pkg-currency{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold);vertical-align:top;margin-top:12px;display:inline-block}
+.pkg-price{font-family:'Cormorant Garamond',serif;font-size:60px;font-weight:300;color:var(--gold);line-height:1}
+.pkg-note{font-size:9px;letter-spacing:2px;color:var(--text-dim);display:block;margin-bottom:36px;text-transform:uppercase}
+.pkg-features{list-style:none;text-align:left;margin-bottom:44px;border-top:1px solid rgba(201,168,76,0.1)}
+.pkg-features li{padding:11px 0;font-size:11px;color:rgba(253,250,244,0.65);border-bottom:1px solid rgba(201,168,76,0.06);display:flex;align-items:center;gap:14px;letter-spacing:0.3px}
+.pkg-features li::before{content:'◆';color:var(--gold);font-size:7px;flex-shrink:0}
+/* TESTIMONIALS */
+.testimonials-section{background:linear-gradient(135deg,var(--black-deep) 0%,rgba(45,10,92,0.12) 50%,var(--black-deep) 100%)}
+.testimonials-wrap{max-width:820px;margin:0 auto;text-align:center}
+.testi-stars{font-size:16px;color:var(--gold);letter-spacing:5px;margin-bottom:28px}
+.testi-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2.8vw,26px);font-style:italic;line-height:1.75;color:rgba(253,250,244,0.82);margin-bottom:36px;position:relative}
+.testi-quote::before{content:'"';font-size:100px;color:rgba(201,168,76,0.08);font-family:'Cormorant Garamond',serif;position:absolute;top:-20px;left:-10px;line-height:1}
+.testi-author{font-family:'Cinzel',serif;font-size:13px;color:var(--gold);letter-spacing:2px;display:block;margin-bottom:6px}
+.testi-event{font-size:10px;color:var(--text-dim);letter-spacing:2px}
+.testi-dots{display:flex;gap:8px;justify-content:center;margin-top:44px}
+.testi-dot{width:5px;height:5px;border-radius:50%;background:rgba(201,168,76,0.25);border:none;cursor:pointer;transition:all 0.35s;padding:0}
+.testi-dot.active{background:var(--gold);width:22px;border-radius:2.5px}
+/* TEAM */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;max-width:1000px;margin:0 auto}
+.team-card{padding:44px 28px;text-align:center}
+.team-avatar{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,rgba(45,10,92,0.8),rgba(123,47,190,0.6));border:1px solid rgba(201,168,76,0.3);margin:0 auto 22px;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:26px;font-weight:700;color:var(--gold-pale);transition:all 0.4s}
+.glass-card:hover .team-avatar{border-color:rgba(201,168,76,0.7);box-shadow:0 0 30px rgba(201,168,76,0.15)}
+.team-name{font-family:'Cinzel',serif;font-size:17px;color:var(--gold-light);margin-bottom:8px;letter-spacing:1px}
+.team-role{font-size:9px;letter-spacing:3px;color:var(--text-dim);text-transform:uppercase}
+/* FAQ */
+.faq-wrap{max-width:820px;margin:0 auto}
+.faq-item{border-bottom:1px solid rgba(201,168,76,0.12)}
+.faq-question{width:100%;background:none;border:none;color:var(--white);text-align:left;padding:22px 0;font-size:14px;font-family:'Montserrat',sans-serif;font-weight:500;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;letter-spacing:0.3px;line-height:1.5}
+.faq-arrow{color:var(--gold);font-size:18px;transition:transform 0.35s;flex-shrink:0;opacity:0.8}
+.faq-question.open .faq-arrow{transform:rotate(45deg)}
+.faq-answer{font-size:12px;line-height:2.1;color:var(--text-muted);padding-bottom:22px;letter-spacing:0.3px;max-height:0;overflow:hidden;transition:max-height 0.4s ease}
+.faq-answer.open{max-height:300px}
+/* CONTACT */
+.contact-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;max-width:1150px;margin:0 auto;align-items:start}
+.contact-info-heading{font-family:'Cinzel',serif;font-size:clamp(22px,3vw,34px);color:var(--gold);margin-bottom:20px;line-height:1.2}
+.contact-info-desc{font-size:12px;line-height:2.1;color:var(--text-muted);margin-bottom:36px}
+.contact-details{display:flex;flex-direction:column;gap:18px;margin-bottom:36px}
+.contact-detail{display:flex;gap:16px;align-items:flex-start}
+.c-icon{width:44px;height:44px;min-width:44px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);display:flex;align-items:center;justify-content:center;font-size:18px}
+.c-text{font-size:12px;color:rgba(253,250,244,0.7);line-height:1.8}
+.c-label{color:var(--gold-light);display:block;font-size:9px;letter-spacing:3px;text-transform:uppercase;margin-bottom:4px;font-weight:500}
+/* FORM */
+.form-group{margin-bottom:18px}
+.form-label{display:block;font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:9px;font-weight:500}
+.form-input{width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(201,168,76,0.18);color:var(--white);padding:13px 16px;font-size:12px;font-family:'Montserrat',sans-serif;outline:none;transition:border-color 0.3s,background 0.3s;appearance:none;-webkit-appearance:none}
+.form-input:focus{border-color:var(--gold);background:rgba(201,168,76,0.04)}
+.form-input::placeholder{color:rgba(253,250,244,0.25)}
+select.form-input option{background:#0A0804;color:var(--white)}
+.form-textarea{height:110px;resize:vertical}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-success{background:rgba(74,222,128,0.08);border:1px solid rgba(74,222,128,0.3);padding:16px;margin-bottom:20px;text-align:center;color:#4ade80;font-size:12px;letter-spacing:1px}
+/* COUNTDOWN */
+.countdown-section{background:linear-gradient(135deg,rgba(45,10,92,0.55) 0%,rgba(5,4,2,0.9) 100%);border-top:1px solid var(--glass-border);border-bottom:1px solid var(--glass-border);padding:80px 6%;text-align:center}
+.countdown-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2.5vw,28px);font-style:italic;color:rgba(253,250,244,0.6);margin-bottom:6px}
+.countdown-title{font-family:'Cinzel',serif;font-size:clamp(16px,2.5vw,22px);color:var(--gold);letter-spacing:5px;text-transform:uppercase;margin-bottom:48px}
+.countdown-grid{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;align-items:center}
+.count-unit{text-align:center;min-width:90px}
+.count-num{font-family:'Cinzel',serif;font-size:clamp(52px,8vw,84px);font-weight:700;color:var(--gold-light);line-height:1;display:block;text-shadow:0 0 40px rgba(232,201,106,0.35)}
+.count-label{font-size:8px;letter-spacing:5px;color:var(--text-dim);text-transform:uppercase;display:block;margin-top:10px}
+.count-colon{font-family:'Cinzel',serif;font-size:60px;color:rgba(201,168,76,0.3);line-height:1;padding-bottom:14px}
+/* BROCHURE */
+.brochure-banner{max-width:680px;margin:0 auto;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.2);padding:60px 48px;text-align:center}
+.brochure-icon{font-size:44px;display:block;margin-bottom:20px}
+.brochure-title{font-family:'Cinzel',serif;font-size:24px;color:var(--gold);margin-bottom:14px;letter-spacing:2px}
+.brochure-desc{font-size:12px;color:var(--text-muted);line-height:2;margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto}
+/* FLOATING ELEMENTS */
+.float-wa{position:fixed;bottom:96px;right:24px;width:52px;height:52px;background:#22c55e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:9998;cursor:pointer;text-decoration:none;box-shadow:0 0 0 0 rgba(34,197,94,0.5);animation:waPulse 2.5s ease-in-out infinite}
+@keyframes waPulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,0.5)}50%{box-shadow:0 0 0 14px rgba(34,197,94,0)}}
+.float-book{position:fixed;bottom:30px;right:24px;background:var(--gold);color:var(--black);padding:13px 22px;font-size:9px;letter-spacing:3px;font-weight:700;z-index:9998;cursor:pointer;border:none;font-family:'Montserrat',sans-serif;text-transform:uppercase;box-shadow:0 0 25px rgba(201,168,76,0.35);transition:all 0.3s}
+.float-book:hover{background:var(--gold-light);box-shadow:0 0 40px rgba(201,168,76,0.5)}
+.social-sidebar{position:fixed;left:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:9998}
+.social-btn{width:38px;height:38px;background:rgba(10,8,4,0.7);border:1px solid rgba(201,168,76,0.2);display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer;transition:all 0.3s;text-decoration:none;backdrop-filter:blur(8px)}
+.social-btn:hover{border-color:var(--gold);background:rgba(201,168,76,0.1);transform:scale(1.1)}
+.music-toggle{position:fixed;top:88px;right:24px;width:42px;height:42px;background:rgba(5,4,2,0.8);border:1px solid rgba(201,168,76,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9998;font-size:18px;backdrop-filter:blur(10px);transition:all 0.3s}
+.music-toggle:hover{border-color:var(--gold);background:rgba(201,168,76,0.1)}
+.lang-toggle{position:fixed;top:140px;right:24px;background:rgba(5,4,2,0.8);border:1px solid rgba(201,168,76,0.2);color:var(--gold);padding:7px 12px;font-size:9px;letter-spacing:3px;cursor:pointer;z-index:9998;backdrop-filter:blur(10px);font-family:'Montserrat',sans-serif;text-transform:uppercase;transition:all 0.3s}
+.lang-toggle:hover{border-color:var(--gold);background:rgba(201,168,76,0.08)}
+/* CHATBOT */
+.chatbot-wrap{position:fixed;bottom:160px;right:24px;z-index:9997}
+.chatbot-trigger{width:50px;height:50px;background:linear-gradient(135deg,var(--purple-light),var(--purple-glow));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;transition:all 0.3s;box-shadow:0 0 20px rgba(123,47,190,0.4);border:1px solid rgba(123,47,190,0.5)}
+.chatbot-trigger:hover{box-shadow:0 0 40px rgba(123,47,190,0.6);transform:scale(1.08)}
+.chatbot-panel{position:absolute;bottom:62px;right:0;width:310px;background:rgba(8,6,3,0.97);border:1px solid rgba(201,168,76,0.22);backdrop-filter:blur(24px);overflow:hidden}
+.chatbot-hdr{padding:15px 18px;border-bottom:1px solid rgba(201,168,76,0.12);display:flex;align-items:center;gap:12px;background:rgba(201,168,76,0.03)}
+.chatbot-av{width:34px;height:34px;background:linear-gradient(135deg,var(--purple),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.chatbot-name{font-family:'Cinzel',serif;font-size:13px;color:var(--gold);display:block}
+.chatbot-status{font-size:9px;color:rgba(253,250,244,0.4);letter-spacing:1px;display:flex;align-items:center;gap:5px}
+.chatbot-status::before{content:'●';color:#4ade80;font-size:7px}
+.chatbot-msgs{height:250px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px}
+.chatbot-msgs::-webkit-scrollbar{width:2px}
+.chatbot-msgs::-webkit-scrollbar-thumb{background:var(--gold);opacity:0.3}
+.msg-b,.msg-u{max-width:87%;padding:10px 13px;font-size:11px;line-height:1.65}
+.msg-b{background:rgba(201,168,76,0.09);border:1px solid rgba(201,168,76,0.18);color:rgba(253,250,244,0.8);border-radius:2px 10px 10px 10px;align-self:flex-start}
+.msg-u{background:rgba(107,33,168,0.35);border:1px solid rgba(107,33,168,0.5);color:var(--white);border-radius:10px 2px 10px 10px;align-self:flex-end}
+.chatbot-input-row{display:flex;border-top:1px solid rgba(201,168,76,0.12)}
+.chatbot-input-row input{flex:1;background:none;border:none;color:var(--white);padding:11px 14px;font-size:11px;font-family:'Montserrat',sans-serif;outline:none}
+.chatbot-input-row input::placeholder{color:rgba(253,250,244,0.25)}
+.chatbot-send{background:var(--gold);color:var(--black);border:none;padding:11px 14px;cursor:pointer;font-size:14px;transition:background 0.3s}
+.chatbot-send:hover{background:var(--gold-light)}
+/* ADMIN */
+.admin-shell{display:flex;min-height:100vh;background:var(--black-deep);font-family:'Montserrat',sans-serif}
+.admin-sidebar{width:250px;min-width:250px;background:#040301;border-right:1px solid rgba(201,168,76,0.12);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:100}
+.admin-sidebar-logo{padding:28px 22px;border-bottom:1px solid rgba(201,168,76,0.1)}
+.admin-sidebar-logo h2{font-family:'Cinzel',serif;font-size:16px;color:var(--gold);letter-spacing:2px}
+.admin-sidebar-logo span{font-size:9px;letter-spacing:4px;color:var(--text-dim);text-transform:uppercase;display:block;margin-top:4px}
+.admin-nav{list-style:none;flex:1;padding:16px 0}
+.admin-nav-item{display:block}
+.admin-nav-btn{width:100%;display:flex;align-items:center;gap:12px;padding:13px 22px;font-size:11px;letter-spacing:1px;color:rgba(253,250,244,0.5);background:none;border:none;cursor:pointer;font-family:'Montserrat',sans-serif;transition:all 0.3s;text-align:left;border-right:2px solid transparent}
+.admin-nav-btn:hover,.admin-nav-btn.active{background:rgba(201,168,76,0.06);color:var(--gold);border-right-color:var(--gold)}
+.admin-main{margin-left:250px;flex:1;padding:36px;min-height:100vh}
+.admin-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px;padding-bottom:24px;border-bottom:1px solid rgba(201,168,76,0.1)}
+.admin-page-title{font-family:'Cinzel',serif;font-size:26px;color:var(--gold)}
+.admin-user{display:flex;align-items:center;gap:12px}
+.admin-user-av{width:38px;height:38px;background:linear-gradient(135deg,var(--purple),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:13px;color:var(--gold-pale);font-weight:700}
+.admin-user-info span{display:block;font-size:12px;color:var(--gold-light);font-weight:600}
+.admin-menu-toggle{display:none}
+.admin-sidebar{position:fixed;left:0;top:0;width:250px;min-width:250px;background:#040301;border-right:1px solid rgba(201,168,76,0.12);display:flex;flex-direction:column;height:100vh;overflow-y:auto;z-index:100}
+.admin-sidebar.open{transform:translateX(0)}
+.admin-main-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;display:none}
+.admin-main-overlay.show{display:block}
+.kpi{padding:26px 22px;background:rgba(255,255,255,0.025);border:1px solid rgba(201,168,76,0.15)}
+.kpi-value{font-family:'Cinzel',serif;font-size:32px;color:var(--gold);display:block;line-height:1}
+.kpi-label{font-size:9px;letter-spacing:3px;color:var(--text-dim);text-transform:uppercase;display:block;margin-top:6px}
+.kpi-delta{font-size:10px;color:#4ade80;display:block;margin-top:8px}
+.data-tbl{width:100%;border-collapse:collapse;background:rgba(255,255,255,0.02);border:1px solid rgba(201,168,76,0.12)}
+.data-tbl th{padding:14px 18px;text-align:left;font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;border-bottom:1px solid rgba(201,168,76,0.12);background:rgba(201,168,76,0.04);font-weight:600}
+.data-tbl td{padding:14px 18px;font-size:11px;color:rgba(253,250,244,0.7);border-bottom:1px solid rgba(201,168,76,0.06)}
+.data-tbl tr:hover td{background:rgba(201,168,76,0.025)}
+.badge{display:inline-block;padding:3px 10px;font-size:9px;letter-spacing:1.5px;font-weight:600;text-transform:uppercase}
+.bg-gold{background:rgba(201,168,76,0.15);color:var(--gold)}
+.bg-green{background:rgba(74,222,128,0.1);color:#4ade80}
+.bg-red{background:rgba(248,113,113,0.1);color:#f87171}
+.bg-purple{background:rgba(168,85,247,0.15);color:#c084fc}
+.bg-blue{background:rgba(96,165,250,0.12);color:#60a5fa}
+.tbl-section-title{font-family:'Cinzel',serif;color:var(--gold);font-size:17px;margin-bottom:18px;margin-top:32px}
+/* LOGIN */
+.login-bg{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse 80% 80% at 50% 50%,rgba(45,10,92,0.6) 0%,var(--black-deep) 65%);padding:40px 20px;position:relative;overflow:hidden}
+.login-orb1{position:absolute;width:400px;height:400px;border-radius:50%;background:rgba(123,47,190,0.2);filter:blur(80px);top:-10%;left:-10%;animation:floatOrb 10s ease-in-out infinite}
+.login-orb2{position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(201,168,76,0.08);filter:blur(60px);bottom:-5%;right:-5%;animation:floatOrb 13s ease-in-out infinite 6s}
+.login-card{background:rgba(8,6,3,0.88);border:1px solid rgba(201,168,76,0.22);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);padding:56px 48px;width:100%;max-width:460px;text-align:center;position:relative;z-index:2}
+.login-logo{font-family:'Cinzel',serif;font-size:28px;color:var(--gold);letter-spacing:5px;margin-bottom:6px}
+.login-sub{font-size:9px;letter-spacing:5px;color:var(--text-dim);text-transform:uppercase;margin-bottom:44px}
+.login-err{background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.25);padding:12px;margin-bottom:20px;color:#f87171;font-size:11px;text-align:center;letter-spacing:0.5px}
+.login-hint{margin-top:22px;font-size:10px;color:var(--text-dim);letter-spacing:0.5px;line-height:1.8}
+.login-back{background:none;border:none;color:var(--text-dim);font-size:10px;cursor:pointer;font-family:'Montserrat',sans-serif;letter-spacing:2px;text-transform:uppercase;margin-top:14px;transition:color 0.3s;text-decoration:underline}
+.login-back:hover{color:var(--gold)}
+/* CUSTOMER DASHBOARD */
+.dash-bg{min-height:100vh;background:var(--black-deep);padding:100px 6% 60px}
+.dash-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:16px}
+.dash-welcome{font-family:'Cinzel',serif;font-size:30px;color:var(--gold)}
+.dash-sub{font-size:10px;letter-spacing:4px;color:var(--text-dim);text-transform:uppercase;margin-top:4px}
+/* FOOTER */
+footer{background:#030201;border-top:1px solid rgba(201,168,76,0.1);padding:64px 6% 32px}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:44px;margin-bottom:52px}
+.footer-logo{font-family:'Cinzel',serif;font-size:22px;color:var(--gold);letter-spacing:4px;display:block;margin-bottom:16px}
+.footer-brand-desc{font-size:11px;line-height:1.9;color:rgba(253,250,244,0.35);max-width:280px}
+.footer-social{display:flex;gap:10px;margin-top:22px}
+.footer-social-btn{width:34px;height:34px;background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.15);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;transition:all 0.3s;text-decoration:none}
+.footer-social-btn:hover{border-color:var(--gold);background:rgba(201,168,76,0.12)}
+.footer-col-title{font-family:'Cinzel',serif;font-size:13px;color:var(--gold);margin-bottom:20px;letter-spacing:2px}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:9px}
+.footer-col ul li a{font-size:11px;color:rgba(253,250,244,0.38);text-decoration:none;transition:color 0.3s;letter-spacing:0.3px}
+.footer-col ul li a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(201,168,76,0.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-copyright{font-size:10px;color:rgba(253,250,244,0.25);letter-spacing:0.5px}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:10px;color:rgba(253,250,244,0.25);text-decoration:none;transition:color 0.3s;letter-spacing:0.5px}
+.footer-links a:hover{color:var(--gold)}
+/* PAGE WRAPPER */
+.page-wrapper{min-height:100vh;padding-top:80px}
+.page-hero{padding:120px 6% 80px;text-align:center;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(45,10,92,0.25) 0%,transparent 100%)}
+/* RESPONSIVE */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .contact-layout{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .gallery-masonry{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .g-item:first-child{grid-row:span 1}
+  .stats-inner{grid-template-columns:1fr 1fr}
+  .stat-box{border-right:none;border-bottom:1px solid rgba(201,168,76,0.1)}
+  .social-sidebar{display:none}
+  .admin-sidebar{transform:translateX(-100%);transition:transform 0.3s ease;z-index:1001}
+  .admin-nav{display:block;padding:16px 0}
+  .admin-nav-item{display:block}
+  .admin-nav-btn{white-space:normal;padding:13px 22px;border-right:2px solid transparent}
+  .admin-main{margin-left:0}
+  .admin-menu-toggle{display:block;background:none;border:1px solid rgba(201,168,76,0.3);color:var(--gold);padding:8px 12px;font-size:14px;cursor:pointer;border-radius:4px;transition:all 0.3s;margin-right:16px}
+  .admin-menu-toggle:hover{background:rgba(201,168,76,0.1)}
+  .data-tbl th,.data-tbl td{padding:14px 18px}
+  .admin-top{flex-wrap:wrap;gap:16px}
+  .data-tbl{overflow-x:auto;display:block;white-space:nowrap}
+}
+@media(max-width:600px){
+  .hero-h1{font-size:44px}
+  .hero-h1-italic{font-size:50px}
+  .packages-grid{grid-template-columns:1fr}
+  .form-row-2{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:1fr}
+  .gallery-masonry{grid-template-columns:1fr}
+  .admin-main{padding:24px 16px}
+  .admin-sidebar{width:280px}
+  .admin-page-title{font-size:20px}
+  .admin-user-info span{font-size:11px}
+}
+input:-webkit-autofill,input:-webkit-autofill:focus{
+  -webkit-box-shadow:0 0 0 1000px rgba(8,6,3,0.98) inset;
+  -webkit-text-fill-color:var(--white);
+  transition:background-color 5000s ease-in-out 0s
+}
+/* MODAL */
+.modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.5);align-items:center;justify-content:center}
+.modal.show{display:flex}
+.modal-content{background:var(--black-mid);border:1px solid var(--glass-border);padding:20px;border-radius:8px;max-width:500px;width:90%;max-height:80vh;overflow-y:auto}
+.modal-content input,.modal-content textarea{width:100%;margin-bottom:10px;padding:10px;background:rgba(255,255,255,0.03);border:1px solid var(--glass-border);color:var(--white);font-family:'Montserrat',sans-serif}
+.modal-content button{margin-right:10px}
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+const {useState,useEffect,useRef,useCallback,useMemo}=React;
+const {createRoot}=ReactDOM;
+
+/* ───── FIREBASE INIT ───── */
+const firebaseConfig = {
+  apiKey: "AIzaSyCAPPt028fFeTOdy290948h8BZ__tFB9rI",
+  authDomain: "siddhi-caterers.firebaseapp.com",
+  projectId: "siddhi-caterers",
+  storageBucket: "siddhi-caterers.firebasestorage.app",
+  messagingSenderId: "581909886703",
+  appId: "1:581909886703:web:cf799adaf495fbaa3b0d1a"
+}
+let db, auth, firebaseError;
+if (typeof firebase !== 'undefined') {
+  try {
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    db = firebase.firestore();
+    auth = firebase.auth();
+  } catch (error) {
+    console.error("Firebase init failed:", error);
+    firebaseError = error.message;
+  }
+} else {
+  firebaseError = "Firebase SDK not loaded";
+}
+if (!db) {
+  // Fallback for demo
+  db = { collection: () => ({ get: () => Promise.resolve({ docs: [] }) }) };
+  auth = { 
+    signInWithEmailAndPassword: () => Promise.reject(new Error("Firebase not available: " + firebaseError)),
+    signOut: () => Promise.resolve(),
+    onAuthStateChanged: (callback) => { callback(null); return () => {}; }
+  };
+}
+
+/* ───── CONSTANTS ───── */
+const LANG={
+  en:{
+    nav:{home:"Home",about:"About",services:"Services",gallery:"Gallery",packages:"Packages",team:"Team",contact:"Contact",book:"Book Now"},
+    hero:{badge:"Excellence Since 2008",h1:"SIDDHI",h1i:"Caterers",tagline:"Where Every Moment Becomes A Legacy",btn1:"Book Your Event",btn2:"Our Story"},
+    services:{eyebrow:"What We Offer",title:"Curated",titleEm:"Experiences"},
+    gallery:{eyebrow:"Our Portfolio",title:"Moments We've",titleEm:"Crafted",filters:["All","Weddings","Corporate","Parties","Outdoor"]},
+    packages:{eyebrow:"Investment",title:"Choose Your",titleEm:"Experience"},
+    testimonials:{eyebrow:"Guest Stories",title:"Stories of",titleEm:"Excellence"},
+    team:{eyebrow:"The Artisans",title:"Our",titleEm:"Team"},
+    faq:{eyebrow:"Questions",title:"Frequently",titleEm:"Asked"},
+    contact:{eyebrow:"Let's Connect",title:"Begin Your",titleEm:"Journey"},
+    countdown:{sub:"Next Grand Event",title:"New Year's Eve Royal Gala 2025"},
+    brochure:{title:"Download Our Brochure",desc:"Explore complete menus, packages & portfolio in our premium digital brochure.",btn:"Download PDF Brochure"},
+    footer:{tagline:"Crafting extraordinary culinary experiences since 2008. Your celebration, our masterpiece."},
+  },
+  hi:{
+    nav:{home:"होम",about:"हमारे बारे में",services:"सेवाएं",gallery:"गैलरी",packages:"पैकेज",team:"टीम",contact:"संपर्क",book:"बुक करें"},
+    hero:{badge:"२००८ से उत्कृष्टता",h1:"सिद्धि",h1i:"कैटर्स",tagline:"जहाँ हर पल एक विरासत बन जाता है",btn1:"इवेंट बुक करें",btn2:"हमारी कहानी"},
+    services:{eyebrow:"हम क्या प्रदान करते हैं",title:"अद्वितीय",titleEm:"अनुभव"},
+    gallery:{eyebrow:"हमारा पोर्टफोलियो",title:"हमारे बनाए",titleEm:"पल",filters:["सभी","विवाह","कॉर्पोरेट","पार्टी","आउटडोर"]},
+    packages:{eyebrow:"निवेश",title:"अपना",titleEm:"अनुभव चुनें"},
+    testimonials:{eyebrow:"अतिथि कहानियां",title:"उत्कृष्टता की",titleEm:"कहानियां"},
+    team:{eyebrow:"हमारे कारीगर",title:"हमारी",titleEm:"टीम"},
+    faq:{eyebrow:"सवाल",title:"अक्सर पूछे",titleEm:"जाने वाले"},
+    contact:{eyebrow:"संपर्क करें",title:"अपनी यात्रा",titleEm:"शुरू करें"},
+    countdown:{sub:"अगला भव्य आयोजन",title:"न्यू ईयर्स ईव रॉयल गाला 2025"},
+    brochure:{title:"हमारा ब्रोशर डाउनलोड करें",desc:"हमारे प्रीमियम डिजिटल ब्रोशर में पूर्ण मेनू और पैकेज देखें।",btn:"PDF ब्रोशर डाउनलोड करें"},
+    footer:{tagline:"२००८ से असाधारण पाक अनुभव तैयार कर रहे हैं। आपका जश्न, हमारी कृति।"},
+  }
+};
+
+const SERVICES=[
+  {icon:"💍",title:"Wedding Catering",titleHi:"वेडिंग कैटरिंग",desc:"Exquisite multi-cuisine feasts for your most cherished day. From intimate nikah ceremonies to grand Shaadi celebrations."},
+  {icon:"🏢",title:"Corporate Events",titleHi:"कॉर्पोरेट इवेंट्स",desc:"Premium dining experiences that elevate business gatherings with sophistication, precision, and impeccable presentation."},
+  {icon:"🎂",title:"Birthday Parties",titleHi:"जन्मदिन पार्टियां",desc:"Bespoke culinary celebrations for every age, crafting sweet memories and extraordinary dining moments."},
+  {icon:"⛺",title:"Outdoor Catering",titleHi:"आउटडोर कैटरिंग",desc:"Flawless catering under the open sky — garden parties, destination events, and grand outdoor ceremonies."},
+  {icon:"🌸",title:"Decoration Services",titleHi:"सजावट सेवाएं",desc:"Transforming venues into breathtaking spaces with luxurious floral, lighting and bespoke thematic decor."},
+  {icon:"🥂",title:"Private Luxury Parties",titleHi:"प्राइवेट लक्जरी पार्टी",desc:"Ultra-premium private dining experiences curated exclusively for the discerning elite. Absolute perfection, guaranteed."},
+];
+
+const PACKAGES=[
+  {tier:"Entry",name:"Silver",price:"45,000",note:"Per 100 Guests · Starts From",badge:null,
+   features:["Welcome Drink Station","3-Course Sit-Down Dinner","Live Pasta Station","Basic Floral Centerpieces","Professional Wait Staff","Cutlery & Crockery Setup","1 Dessert Counter","Event Coordinator"]},
+  {tier:"Most Popular",name:"Gold",price:"85,000",note:"Per 100 Guests · Most Chosen",badge:"Most Popular",
+   features:["Champagne Welcome Reception","5-Course Gourmet Dinner","3 Live Cooking Stations","Premium Floral Decor","Dedicated Butler Service","Luxury Tableware","Full Dessert & Mithai Counter","Personal Event Manager","Photo-worthy Food Displays","Late-Night Snack Counter"]},
+  {tier:"Ultra Luxury",name:"Premium",price:"1,50,000",note:"Per 100 Guests · All-Inclusive",badge:null,
+   features:["Signature Cocktail Lounge","7-Course Chef's Table Dinner","5 Live International Stations","Luxury Themed Decor","White-Glove Butler Service","Fine China & Crystal Glassware","Unlimited Dessert Bar","Dedicated Event Director","Celebrity Chef Option","Entertainment Coordination","Valet Parking Service","24/7 Concierge Support"]},
+];
+
+const TESTIMONIALS=[
+  {quote:"Siddhi Caterers turned our wedding into an absolute fairytale. The food was extraordinary, the service impeccable, and every detail was perfection itself. Our guests are still talking about it months later.",author:"Priya & Arjun Mehta",event:"Grand Wedding · Taj Hotel Mumbai · 600 Guests",stars:5},
+  {quote:"For our annual corporate gala, Siddhi delivered an experience that elevated our brand image considerably. The precision, quality, and elegance they brought was unmatched by any caterer we've worked with.",author:"Rajesh Kapoor, CEO",event:"Annual Corporate Gala · 500 Guests · Pune",stars:5},
+  {quote:"My daughter's wedding reception was everything we ever dreamed of. The flavours were divine, the presentation magazine-worthy. Siddhi's team made absolutely every single moment flawless.",author:"Mrs. Sunita Sharma",event:"Wedding Reception · 800 Guests · Lonavala",stars:5},
+  {quote:"As a Michelin-trained chef myself, I have extremely high standards. Siddhi Caterers is the only caterer in Maharashtra I trust for private dinners. Their attention to detail is remarkable.",author:"Chef Vikram Nair",event:"Private Luxury Dinner · 40 Guests",stars:5},
+];
+
+const FAQS=[
+  {q:"How far in advance should I book Siddhi Caterers?",a:"We recommend booking at least 3–6 months in advance for weddings and large events. For corporate events, 4–8 weeks is usually sufficient. Early booking ensures your preferred date and allows us to plan your event meticulously."},
+  {q:"Do you offer customized menu options?",a:"Absolutely. Every menu we create is bespoke. Our executive chef will personally consult with you to craft a menu reflecting your taste, dietary requirements, cultural traditions, and event theme."},
+  {q:"What is included in your service packages?",a:"Our packages include food, service staff, tableware, setup, and an event coordinator. Premium packages also include decor, live stations, and dedicated management. Speak with our team for a detailed breakdown tailored to your event."},
+  {q:"Can you accommodate dietary restrictions and allergies?",a:"Yes, completely. We cater to all dietary requirements including Jain, vegan, gluten-free, halal, keto, and other specific restrictions. Please inform us during consultation so we can plan accordingly with precision."},
+  {q:"Do you offer tastings before finalizing the menu?",a:"Yes, we offer complimentary menu tasting sessions for wedding and premium packages. You'll experience a curated selection of dishes and provide feedback before finalising your event menu."},
+  {q:"What is your cancellation and rescheduling policy?",a:"We offer a flexible policy. Bookings cancelled 60+ days in advance receive a full refund less the booking deposit. Cancellations within 30–60 days retain 50% credit for future events. Rescheduling is complimentary when requested 30+ days before the event."},
+];
+
+const TEAM=[
+  {name:"Rajeev Siddhi",role:"Founder & Executive Chef",init:"RS",exp:"20+ Years"},
+  {name:"Kavya Mehta",role:"Head of Event Design",init:"KM",exp:"12 Years"},
+  {name:"Aryan Patel",role:"Operations Director",init:"AP",exp:"15 Years"},
+  {name:"Priya Sharma",role:"Client Relations Lead",init:"PS",exp:"10 Years"},
+];
+
+const GALLERY=[
+  {emoji:"🍽️",label:"Wedding Feast",bg:"linear-gradient(135deg,rgba(201,168,76,0.25),rgba(45,10,92,0.65))",cat:"Weddings"},
+  {emoji:"💐",label:"Floral Decor",bg:"linear-gradient(135deg,rgba(123,47,190,0.4),rgba(201,168,76,0.18))",cat:"Weddings"},
+  {emoji:"🥂",label:"Champagne Toast",bg:"linear-gradient(135deg,rgba(201,168,76,0.35),rgba(10,8,4,0.85))",cat:"Corporate"},
+  {emoji:"🎂",label:"Celebration",bg:"linear-gradient(135deg,rgba(45,10,92,0.5),rgba(201,168,76,0.28))",cat:"Parties"},
+  {emoji:"🍛",label:"Live Station",bg:"linear-gradient(135deg,rgba(201,168,76,0.18),rgba(123,47,190,0.4))",cat:"Outdoor"},
+];
+
+const BOT={
+  default:"Thank you for reaching out to Siddhi Caterers! How can I assist you today?",
+  hi:"Welcome to Siddhi Caterers! 🌟 I'm your personal luxury event assistant. How can I help you?",
+  price:"Our packages start from ₹45,000 (Silver), ₹85,000 (Gold), and ₹1,50,000+ (Premium Luxury) per 100 guests. Shall I arrange a personalized consultation?",
+  wedding:"We specialize in luxury wedding catering for intimate gatherings to grand celebrations of 2000+ guests. Our team handles everything from cuisine to decor. Shall I schedule a consultation?",
+  book:"To book, fill our inquiry form on the website or WhatsApp us at +91 98765 43210. We recommend booking 3–6 months in advance!",
+  menu:"We offer fully customized menus — from traditional Indian to international fusion, live cooking stations, and dietary options. Book a complimentary tasting session!",
+  corporate:"Our corporate packages include premium multi-course meals, elegant setups, branded table settings, and seamless service. Perfect for conferences, galas, and team dinners.",
+};
+
+function getReply(msg){
+  const m=msg.toLowerCase();
+  if(m.match(/hello|hi|hey|namaste/))return BOT.hi;
+  if(m.match(/price|cost|package|rate|charges|fees/))return BOT.price;
+  if(m.match(/wedding|shaadi|marriage/))return BOT.wedding;
+  if(m.match(/book|reserve|appointment|inquiry/))return BOT.book;
+  if(m.match(/menu|food|cuisine|dish|veg|jain|halal/))return BOT.menu;
+  if(m.match(/corporate|office|business|gala|conference/))return BOT.corporate;
+  return BOT.default;
+}
+
+/* ───── CURSOR ───── */
+function Cursor(){
+  const dot=useRef(null);const ring=useRef(null);
+  useEffect(()=>{
+    let rx=0,ry=0;
+    const move=e=>{
+      if(dot.current){dot.current.style.left=e.clientX+"px";dot.current.style.top=e.clientY+"px";}
+      rx+=(e.clientX-rx)*0.12;ry+=(e.clientY-ry)*0.12;
+      if(ring.current){ring.current.style.left=rx+"px";ring.current.style.top=ry+"px";}
+    };
+    let raf;
+    const loop=()=>{if(ring.current){ring.current.style.left=rx+"px";ring.current.style.top=ry+"px";}raf=requestAnimationFrame(loop);};
+    window.addEventListener("mousemove",move,{passive:true});
+    raf=requestAnimationFrame(loop);
+    return()=>{window.removeEventListener("mousemove",move);cancelAnimationFrame(raf);};
+  },[]);
+  return React.createElement(React.Fragment,null,
+    React.createElement("div",{ref:dot,className:"cursor"}),
+    React.createElement("div",{ref:ring,className:"cursor-ring"})
+  );
+}
+
+/* ───── NAV ───── */
+function Nav({page,setPage,t,scrolled,lang,setLang}){
+  const L=t.nav;
+  return React.createElement("nav",{className:scrolled?"scrolled":""},
+    React.createElement("div",{className:"nav-logo",onClick:()=>setPage("home"),style:{cursor:"pointer"}},
+      React.createElement("span",{className:"nav-logo-main"},"SIDDHI"),
+      React.createElement("span",{className:"nav-logo-sub"},"CATERERS")
+    ),
+    React.createElement("ul",{className:"nav-links"},
+      ["home","about","services","gallery","packages","team","contact"].map(p=>
+        React.createElement("li",{key:p},
+          React.createElement("a",{href:"#",onClick:e=>{e.preventDefault();setPage(p);}},L[p]||p)
+        )
+      )
+    ),
+    React.createElement("button",{className:"nav-cta",onClick:()=>setPage("booking")},L.book)
+  );
+}
+
+/* ───── HERO ───── */
+function Hero({t,setPage}){
+  const L=t.hero;
+  return React.createElement("section",{className:"hero"},
+    React.createElement("div",{className:"hero-bg"}),
+    React.createElement("div",{className:"hero-grain"}),
+    React.createElement("div",{className:"hero-grid"}),
+    React.createElement("div",{className:"hero-orb1"}),
+    React.createElement("div",{className:"hero-orb2"}),
+    React.createElement("div",{className:"hero-orb3"}),
+    React.createElement("div",{className:"hero-content"},
+      React.createElement("div",{className:"hero-eyebrow"},L.badge),
+      React.createElement("h1",null,
+        React.createElement("span",{className:"cinzel",style:{display:"block",fontSize:"inherit",letterSpacing:"6px"}},L.h1),
+        React.createElement("span",{className:"hero-h1-italic"},L.h1i)
+      ),
+      React.createElement("p",{className:"hero-tagline"},L.tagline),
+      React.createElement("div",{className:"hero-btns"},
+        React.createElement("button",{className:"btn-primary",onClick:()=>setPage("booking")},
+          React.createElement("span",null,L.btn1)
+        ),
+        React.createElement("button",{className:"btn-secondary",onClick:()=>setPage("about")},L.btn2)
+      )
+    ),
+    React.createElement("div",{className:"hero-scroll"},
+      React.createElement("span",{className:"hero-scroll-text"},"Discover"),
+      React.createElement("div",{className:"scroll-bar"})
+    )
+  );
+}
+
+/* ───── STATS ───── */
+function Stats(){
+  return React.createElement("div",{className:"stats-band section-sm"},
+    React.createElement("div",{className:"stats-inner"},
+      [{n:"2,400+",l:"Events Completed"},{n:"15+",l:"Years of Excellence"},{n:"50,000+",l:"Happy Guests"},{n:"99%",l:"Satisfaction Rate"}].map((s,i)=>
+        React.createElement("div",{key:i,className:"stat-box"},
+          React.createElement("span",{className:"stat-num"},s.n),
+          React.createElement("span",{className:"stat-lbl"},s.l)
+        )
+      )
+    )
+  );
+}
+
+/* ───── SERVICES ───── */
+function Services({t}){
+  const L=t.services;
+  return React.createElement("section",{className:"section services-bg"},
+    React.createElement("div",{className:"section-header"},
+      React.createElement("span",{className:"eyebrow"},L.eyebrow),
+      React.createElement("h2",{className:"section-title"},L.title," ",React.createElement("em",null,L.titleEm)),
+      React.createElement("div",{className:"ornament"},React.createElement("div",{className:"diamond"}))
+    ),
+    React.createElement("div",{className:"services-grid"},
+      SERVICES.map((s,i)=>
+        React.createElement("div",{key:i,className:"glass-card service-card"},
+          React.createElement("div",{className:"service-icon-wrap"},s.icon),
+          React.createElement("h3",{className:"service-title"},s.title),
+          React.createElement("p",{className:"service-desc"},s.desc),
+          React.createElement("div",{className:"service-line"})
+        )
+      )
+    )
+  );
+}
+
+/* ───── GALLERY ───── */
+function Gallery({t}){
+  const L=t.gallery;
+  const [filter,setFilter]=useState("All");
+  const shown=filter==="All"?GALLERY:GALLERY.filter(g=>g.cat===filter);
+  return React.createElement("section",{className:"section gallery-section"},
+    React.createElement("div",{className:"section-header"},
+      React.createElement("span",{className:"eyebrow"},L.eyebrow),
+      React.createElement("h2",{className:"section-title"},L.title," ",React.createElement("em",null,L.titleEm)),
+      React.createElement("div",{className:"ornament"},React.createElement("div",{className:"diamond"}))
+    ),
+    React.createElement("div",{className:"gallery-filters"},
+      (L.filters||["All","Weddings","Corporate","Parties","Outdoor"]).map((f,i)=>{
+        const filterKey=["All","Weddings","Corporate","Parties","Outdoor"][i]||f;
+        return React.createElement("button",{key:f,className:`filter-btn${filter===filterKey?" active":""}`,onClick:()=>setFilter(filterKey)},f);
+      })
+    ),
+    React.createElement("div",{className:"gallery-masonry"},
+      (shown.length?shown:GALLERY).map((g,i)=>
+        React.createElement("div",{key:i,className:"g-item"},
+          React.createElement("div",{className:"g-face",style:{background:g.bg}},
+            React.createElement("span",{className:"g-face-emoji"},g.emoji),
+            React.createElement("span",{className:"g-face-label"},g.label)
+          ),
+          React.createElement("div",{className:"g-overlay"},
+            React.createElement("span",{className:"g-overlay-text"},g.label)
+          )
+        )
+      )
+    ),
+    React.createElement("div",{style:{textAlign:"center",marginTop:"44px"}},
+      React.createElement("button",{className:"btn-secondary"},"View Full Gallery")
+    )
+  );
+}
+
+/* ───── COUNTDOWN ───── */
+function Countdown({t}){
+  const L=t.countdown;
+  const [time,setTime]=useState({d:0,h:0,m:0,s:0});
+  useEffect(()=>{
+    const target=new Date("2025-12-31T20:00:00");
+    const tick=()=>{
+      const now=new Date();
+      const d=Math.max(0,target-now);
+      setTime({d:Math.floor(d/864e5),h:Math.floor((d%864e5)/36e5),m:Math.floor((d%36e5)/6e4),s:Math.floor((d%6e4)/1e3)});
+    };
+    tick();
+    const id=setInterval(tick,1000);
+    return()=>clearInterval(id);
+  },[]);
+  const pad=n=>String(n).padStart(2,"0");
+  return React.createElement("div",{className:"countdown-section"},
+    React.createElement("p",{className:"countdown-sub"},L.sub),
+    React.createElement("h3",{className:"countdown-title"},L.title),
+    React.createElement("div",{className:"countdown-grid"},
+      [{v:time.d,l:"Days"},{v:time.h,l:"Hours"},{v:time.m,l:"Minutes"},{v:time.s,l:"Seconds"}].map((x,i)=>
+        React.createElement(React.Fragment,{key:i},
+          React.createElement("div",{className:"count-unit"},
+            React.createElement("span",{className:"count-num"},pad(x.v)),
+            React.createElement("span",{className:"count-label"},x.l)
+          ),
+          i<3&&React.createElement("span",{className:"count-colon"},":") 
+        )
+      )
+    )
+  );
+}
+
+/* ───── PACKAGES ───── */
+function Packages({t,setPage}){
+  const L=t.packages;
+  return React.createElement("section",{className:"section"},
+    React.createElement("div",{className:"section-header"},
+      React.createElement("span",{className:"eyebrow"},L.eyebrow),
+      React.createElement("h2",{className:"section-title"},L.title," ",React.createElement("em",null,L.titleEm)),
+      React.createElement("div",{className:"ornament"},React.createElement("div",{className:"diamond"}))
+    ),
+    React.createElement("div",{className:"packages-grid"},
+      PACKAGES.map((p,i)=>
+        React.createElement("div",{key:i,className:`glass-card pkg-card${p.badge?" featured":""}`},
+          p.badge&&React.createElement("div",{className:"pkg-badge-wrap"},React.createElement("span",{className:"pkg-badge"},p.badge)),
+          React.createElement("span",{className:"pkg-tier"},p.tier),
+          React.createElement("h3",{className:"pkg-name"},p.name),
+          React.createElement("div",{className:"pkg-price-wrap"},
+            React.createElement("span",{className:"pkg-currency"},"₹"),
+            React.createElement("span",{className:"pkg-price"},p.price)
+          ),
+          React.createElement("span",{className:"pkg-note"},p.note),
+          React.createElement("ul",{className:"pkg-features"},p.features.map((f,j)=>React.createElement("li",{key:j},f))),
+          React.createElement("button",{className:p.badge?"btn-primary":"btn-secondary",style:{width:"100%"},onClick:()=>setPage("booking")},
+            React.createElement("span",null,"Book This Package")
+          )
+        )
+      )
+    )
+  );
+}
+
+/* ───── TESTIMONIALS ───── */
+function Testimonials({t}){
+  const L=t.testimonials;
+  const [cur,setCur]=useState(0);
+  useEffect(()=>{const id=setInterval(()=>setCur(c=>(c+1)%TESTIMONIALS.length),5500);return()=>clearInterval(id);},[]);
+  const tst=TESTIMONIALS[cur];
+  return React.createElement("section",{className:"section testimonials-section"},
+    React.createElement("div",{className:"section-header"},
+      React.createElement("span",{className:"eyebrow"},L.eyebrow),
+      React.createElement("h2",{className:"section-title"},L.title," ",React.createElement("em",null,L.titleEm)),
+      React.createElement("div",{className:"ornament"},React.createElement("div",{className:"diamond"}))
+    ),
+    React.createElement("div",{className:"testimonials-wrap"},
+      React.createElement("div",{className:"testi-stars"},"★".repeat(tst.stars)),
+      React.createElement("p",{className:"testi-quote"},`"${tst.quote}"`),
+      React.createElement("span",{className:"testi-author"},tst.author),
+      React.createElement("span",{className:"testi-event"},tst.event),
+      React.createElement("div",{className:"testi-dots"},
+        TESTIMONIALS.map((_,i)=>
+          React.createElement("button",{key:i,className:`testi-dot${i===cur?" active":""}`,onClick:()=>setCur(i)})
+        )
+      )
+    )
+  );
+}
+
+/* ───── TEAM ───── */
+function Team({t}){
+  const L=t.team;
+  return React.createElement("section",{className:"section"},
+    React.createElement("div",{className:"section-header"},
+      React.createElement("span",{className:"eyebrow"},L.eyebrow),
+      React.createElement("h2",{className:"section-title"},L.title," ",React.createElement("em",null,L.titleEm)),
+      React.createElement("div",{className:"ornament"},React.createElement("div",{className:"diamond"}))
+    ),
+    React.createElement("div",{className:"team-grid"},
+      TEAM.map((m,i)=>
+        React.createElement("div",{key:i,className:"glass-card team-card"},
+          React.createElement("div",{className:"team-avatar"},m.init),
+          React.createElement("h3",{className:"team-name"},m.name),
+          React.createElement("p",{className:"team-role"},m.role),
+          React.createElement("p",{style:{fontSize:"9px",letterSpacing:"3px",color:"rgba(201,168,76,0.5)",textTransform:"uppercase",marginTop:"8px"}},m.exp)
+        )
+      )
+    )
+  );
+}
+
+/* ───── FAQ ───── */
+function FAQ({t}){
+  const L=t.faq;
+  const [open,setOpen]=useState(null);
+  return React.createElement("section",{className:"section",style:{background:"linear-gradient(180deg,var(--black-deep) 0%,rgba(45,10,92,0.06) 50%,var(--black-deep) 100%)"}},
+    React.createElement("div",{className:"section-header"},
+      React.createElement("span",{className:"eyebrow"},L.eyebrow),
+      React.createElement("h2",{className:"section-title"},L.title," ",React.createElement("em",null,L.titleEm)),
+      React.createElement("div",{className:"ornament"},React.createElement("div",{className:"diamond"}))
+    ),
+    React.createElement("div",{className:"faq-wrap"},
+      FAQS.map((f,i)=>
+        React.createElement("div",{key:i,className:"faq-item"},
+          React.createElement("button",{className:`faq-question${open===i?" open":""}`,onClick:()=>setOpen(open===i?null:i)},
+            f.q,
+            React.createElement("span",{className:"faq-arrow"},"✦")
+          ),
+          React.createElement("p",{className:`faq-answer${open===i?" open":""}`},f.a)
+        )
+      )
+    )
+  );
+}
+
+/* ───── CONTACT ───── */
+function Contact({t}){
+  const L=t.contact;
+  const [form,setForm]=useState({name:"",phone:"",email:"",event:"",guests:"",date:"",message:""});
+  const [sent,setSent]=useState(false);
+  const handle=e=>setForm({...form,[e.target.name]:e.target.value});
+  const submit=e=>{e.preventDefault();setSent(true);setTimeout(()=>{setSent(false);setForm({name:"",phone:"",email:"",event:"",guests:"",date:"",message:""});},4000);};
+  return React.createElement("section",{className:"section"},
+    React.createElement("div",{className:"section-header"},
+      React.createElement("span",{className:"eyebrow"},L.eyebrow),
+      React.createElement("h2",{className:"section-title"},L.title," ",React.createElement("em",null,L.titleEm)),
+      React.createElement("div",{className:"ornament"},React.createElement("div",{className:"diamond"}))
+    ),
+    React.createElement("div",{className:"contact-layout"},
+      React.createElement("div",null,
+        React.createElement("h3",{className:"contact-info-heading"},"Siddhi Caterers"),
+        React.createElement("p",{className:"contact-info-desc"},"We'd love to be part of your most treasured moments. Reach out and let's create something extraordinary together."),
+        React.createElement("div",{className:"contact-details"},
+          [{icon:"📍",lbl:"Address",val:"302, Royal Plaza, Koregaon Park, Pune – 411001, Maharashtra"},
+           {icon:"📞",lbl:"Phone",val:"+91 98765 43210 | +91 98765 43211"},
+           {icon:"✉️",lbl:"Email",val:"events@siddhicaterers.com"},
+           {icon:"⏰",lbl:"Hours",val:"Monday – Sunday: 9:00 AM – 8:00 PM"},
+          ].map((d,i)=>
+            React.createElement("div",{key:i,className:"contact-detail"},
+              React.createElement("div",{className:"c-icon"},d.icon),
+              React.createElement("div",{className:"c-text"},
+                React.createElement("span",{className:"c-label"},d.lbl),
+                d.val
+              )
+            )
+          )
+        ),
+        React.createElement("div",{className:"brochure-banner",style:{marginTop:"0",maxWidth:"100%"}},
+          React.createElement("span",{className:"brochure-icon"},"📋"),
+          React.createElement("h4",{className:"brochure-title",style:{fontSize:"18px"}},"Download Our Brochure"),
+          React.createElement("p",{className:"brochure-desc",style:{fontSize:"11px",marginBottom:"20px"}},"Full menu, packages & portfolio in one premium PDF."),
+          React.createElement("button",{className:"btn-primary",style:{width:"100%"}},React.createElement("span",null,"📄 Download PDF"))
+        )
+      ),
+      React.createElement("form",{onSubmit:submit},
+        sent&&React.createElement("div",{className:"form-success"},"✓ Inquiry sent! We'll contact you within 24 hours."),
+        React.createElement("div",{className:"form-row-2"},
+          React.createElement("div",{className:"form-group"},
+            React.createElement("label",{className:"form-label"},"Full Name"),
+            React.createElement("input",{className:"form-input",type:"text",name:"name",value:form.name,onChange:handle,placeholder:"Your Name",required:true})
+          ),
+          React.createElement("div",{className:"form-group"},
+            React.createElement("label",{className:"form-label"},"Phone"),
+            React.createElement("input",{className:"form-input",type:"tel",name:"phone",value:form.phone,onChange:handle,placeholder:"+91 XXXXX XXXXX",required:true})
+          )
+        ),
+        React.createElement("div",{className:"form-group"},
+          React.createElement("label",{className:"form-label"},"Email Address"),
+          React.createElement("input",{className:"form-input",type:"email",name:"email",value:form.email,onChange:handle,placeholder:"your@email.com",required:true})
+        ),
+        React.createElement("div",{className:"form-row-2"},
+          React.createElement("div",{className:"form-group"},
+            React.createElement("label",{className:"form-label"},"Event Type"),
+            React.createElement("select",{className:"form-input",name:"event",value:form.event,onChange:handle},
+              React.createElement("option",{value:""},"Select Event"),
+              ["Wedding","Corporate Event","Birthday Party","Outdoor Event","Private Party","Anniversary","Other"].map(o=>React.createElement("option",{key:o},o))
+            )
+          ),
+          React.createElement("div",{className:"form-group"},
+            React.createElement("label",{className:"form-label"},"Guest Count"),
+            React.createElement("input",{className:"form-input",type:"number",name:"guests",value:form.guests,onChange:handle,placeholder:"Number of guests"})
+          )
+        ),
+        React.createElement("div",{className:"form-group"},
+          React.createElement("label",{className:"form-label"},"Event Date"),
+          React.createElement("input",{className:"form-input",type:"date",name:"date",value:form.date,onChange:handle})
+        ),
+        React.createElement("div",{className:"form-group"},
+          React.createElement("label",{className:"form-label"},"Your Message"),
+          React.createElement("textarea",{className:"form-input form-textarea",name:"message",value:form.message,onChange:handle,placeholder:"Tell us about your vision, theme, special requests..."})
+        ),
+        React.createElement("button",{type:"submit",className:"btn-primary",style:{width:"100%",padding:"18px"}},
+          React.createElement("span",null,"Send Your Inquiry")
+        ),
+        React.createElement("p",{style:{textAlign:"center",fontSize:"10px",color:"rgba(253,250,244,0.3)",marginTop:"18px",letterSpacing:"1px"}},"Response within 24 hours · Call & Email Confirmation")
+      )
+    )
+  );
+}
+
+/* ───── BROCHURE SECTION ───── */
+function BrochureSection({t}){
+  const L=t.brochure;
+  return React.createElement("section",{className:"section-sm",style:{background:"var(--black-deep)"}},
+    React.createElement("div",{className:"brochure-banner"},
+      React.createElement("span",{className:"brochure-icon"},"📋"),
+      React.createElement("h3",{className:"brochure-title"},L.title),
+      React.createElement("p",{className:"brochure-desc"},L.desc),
+      React.createElement("button",{className:"btn-primary"},React.createElement("span",null,"📄 "+L.btn))
+    )
+  );
+}
+
+/* ───── CHATBOT ───── */
+function Chatbot(){
+  const [open,setOpen]=useState(false);
+  const [msgs,setMsgs]=useState([{type:"b",text:"Welcome to Siddhi Caterers! 🌟 I'm your luxury event assistant. How can I help?"}]);
+  const [input,setInput]=useState("");
+  const ref=useRef(null);
+  const send=()=>{
+    if(!input.trim())return;
+    const u={type:"u",text:input};
+    setMsgs(m=>[...m,u,{type:"b",text:getReply(input)}]);
+    setInput("");
+  };
+  useEffect(()=>{if(ref.current)ref.current.scrollTop=ref.current.scrollHeight;},[msgs]);
+  return React.createElement("div",{className:"chatbot-wrap"},
+    open&&React.createElement("div",{className:"chatbot-panel"},
+      React.createElement("div",{className:"chatbot-hdr"},
+        React.createElement("div",{className:"chatbot-av"},"✨"),
+        React.createElement("div",null,
+          React.createElement("span",{className:"chatbot-name"},"Siddhi AI"),
+          React.createElement("span",{className:"chatbot-status"},"Online · Ready to help")
+        ),
+        React.createElement("button",{onClick:()=>setOpen(false),style:{marginLeft:"auto",background:"none",border:"none",color:"rgba(253,250,244,0.4)",cursor:"pointer",fontSize:"20px",lineHeight:1}},"×")
+      ),
+      React.createElement("div",{ref,className:"chatbot-msgs"},msgs.map((m,i)=>
+        React.createElement("div",{key:i,className:`msg-${m.type}`},m.text)
+      )),
+      React.createElement("div",{className:"chatbot-input-row"},
+        React.createElement("input",{value:input,onChange:e=>setInput(e.target.value),onKeyDown:e=>e.key==="Enter"&&send(),placeholder:"Ask anything..."}),
+        React.createElement("button",{className:"chatbot-send",onClick:send},"➤")
+      )
+    ),
+    React.createElement("div",{className:"chatbot-trigger",onClick:()=>setOpen(!open)},open?"✕":"💬")
+  );
+}
+
+/* ───── FOOTER ───── */
+function Footer({setPage}){
+  return React.createElement("footer",null,
+    React.createElement("div",{className:"footer-grid"},
+      React.createElement("div",null,
+        React.createElement("span",{className:"footer-logo"},"SIDDHI CATERERS"),
+        React.createElement("p",{className:"footer-brand-desc"},"Crafting extraordinary culinary experiences and luxury events since 2008. Your celebration, our masterpiece."),
+        React.createElement("div",{className:"footer-social"},
+          ["📘","📸","🐦","▶️","📌"].map((s,i)=>React.createElement("a",{key:i,href:"#",className:"footer-social-btn"},s))
+        )
+      ),
+      React.createElement("div",{className:"footer-col"},
+        React.createElement("h4",{className:"footer-col-title"},"Navigate"),
+        React.createElement("ul",null,
+          [["Home","home"],["About Us","about"],["Services","services"],["Gallery","gallery"],["Packages","packages"],["Team","team"],["Contact","contact"]].map(([l,p])=>
+            React.createElement("li",{key:l},React.createElement("a",{href:"#",onClick:e=>{e.preventDefault();setPage(p);}},l))
+          )
+        )
+      ),
+      React.createElement("div",{className:"footer-col"},
+        React.createElement("h4",{className:"footer-col-title"},"Services"),
+        React.createElement("ul",null,
+          ["Wedding Catering","Corporate Events","Birthday Parties","Outdoor Catering","Decor Services","Private Parties"].map(s=>
+            React.createElement("li",{key:s},React.createElement("a",{href:"#"},s))
+          )
+        )
+      ),
+      React.createElement("div",{className:"footer-col"},
+        React.createElement("h4",{className:"footer-col-title"},"Contact"),
+        React.createElement("ul",null,
+          ["+91 98765 43210","events@siddhicaterers.com","302, Royal Plaza","Koregaon Park, Pune 411001","Mon–Sun: 9AM–8PM"].map(s=>
+            React.createElement("li",{key:s},React.createElement("a",{href:"#"},s))
+          )
+        ),
+        React.createElement("div",{style:{marginTop:"16px"}},
+          React.createElement("button",{className:"btn-primary",style:{fontSize:"9px",padding:"10px 18px"},onClick:()=>setPage("adminlogin")},
+            React.createElement("span",null,"Admin Login")
+          )
+        )
+      )
+    ),
+    React.createElement("div",{className:"footer-bottom"},
+      React.createElement("p",{className:"footer-copyright"},"© 2024 Siddhi Caterers. All Rights Reserved. FSSAI Lic: 10018012000122"),
+      React.createElement("div",{className:"footer-links"},
+        ["Privacy Policy","Terms of Service","Sitemap"].map(l=>React.createElement("a",{key:l,href:"#"},l))
+      )
+    )
+  );
+}
+
+/* ───── PAGES ───── */
+function HomePage({t,setPage}){
+  return React.createElement(React.Fragment,null,
+    React.createElement(Hero,{t,setPage}),
+    React.createElement(Stats),
+    React.createElement(Services,{t}),
+    React.createElement(Gallery,{t}),
+    React.createElement(Countdown,{t}),
+    React.createElement(Packages,{t,setPage}),
+    React.createElement(Testimonials,{t}),
+    React.createElement(Team,{t}),
+    React.createElement(FAQ,{t}),
+    React.createElement(Contact,{t}),
+    React.createElement(BrochureSection,{t})
+  );
+}
+
+function AboutPage({t,setPage}){
+  return React.createElement("div",{className:"page-wrapper"},
+    React.createElement("div",{className:"page-hero"},
+      React.createElement("span",{className:"eyebrow"},"Our Legacy"),
+      React.createElement("h1",{className:"section-title",style:{fontSize:"clamp(38px,5.5vw,68px)",marginBottom:"0"}},"The Art of ",React.createElement("em",null,"Celebration")),
+      React.createElement("div",{className:"ornament"},React.createElement("div",{className:"diamond"}))
+    ),
+    React.createElement("section",{className:"section",style:{paddingTop:"60px"}},
+      React.createElement("div",{style:{maxWidth:"820px",margin:"0 auto",textAlign:"center"}},
+        React.createElement("p",{className:"cormorant",style:{fontSize:"clamp(18px,2.5vw,24px)",fontStyle:"italic",lineHeight:"1.85",color:"rgba(253,250,244,0.78)",marginBottom:"44px"}},
+          '"Born from a passion for perfection and a love for bringing people together, Siddhi Caterers has been crafting extraordinary culinary experiences for over 15 years."'
+        ),
+        React.createElement("p",{style:{fontSize:"13px",lineHeight:"2.2",color:"rgba(253,250,244,0.52)",marginBottom:"24px",letterSpacing:"0.3px"}},
+          "Founded in 2008 by Chef Rajeev Siddhi in the heart of Pune, we began as a boutique catering service for intimate family celebrations. Today, we are Maharashtra's most sought-after luxury event caterers, having orchestrated over 2,400 extraordinary events across India."
+        ),
+        React.createElement("p",{style:{fontSize:"13px",lineHeight:"2.2",color:"rgba(253,250,244,0.52)",letterSpacing:"0.3px"}},
+          "Our philosophy is simple: every event is a once-in-a-lifetime experience deserving absolute perfection. From the first tasting session to the final cleanup, we pour our heart, creativity, and expertise into making your vision come alive."
+        )
+      )
+    ),
+    React.createElement(Stats),
+    React.createElement(Team,{t}),
+    React.createElement(Testimonials,{t})
+  );
+}
+
+function BookingPage({setPage}){
+  const [form,setForm]=useState({name:"",phone:"",email:"",event:"",pkg:"",guests:"",date:"",venue:"",message:""});
+  const [sent,setSent]=useState(false);
+  const handle=e=>setForm({...form,[e.target.name]:e.target.value});
+  const submit=e=>{e.preventDefault();setSent(true);};
+  return React.createElement("div",{className:"page-wrapper",style:{paddingTop:"110px"}},
+    React.createElement("div",{className:"section",style:{maxWidth:"700px",margin:"0 auto",paddingTop:"0"}},
+      React.createElement("div",{className:"section-header"},
+        React.createElement("span",{className:"eyebrow"},"Reserve Your Date"),
+        React.createElement("h1",{className:"section-title"},"Book Your ",React.createElement("em",null,"Event")),
+        React.createElement("div",{className:"ornament"},React.createElement("div",{className:"diamond"}))
+      ),
+      sent
+        ?React.createElement("div",{className:"glass-card",style:{padding:"64px",textAlign:"center"}},
+          React.createElement("span",{style:{fontSize:"56px",display:"block",marginBottom:"24px"}},"✅"),
+          React.createElement("h3",{className:"cinzel",style:{fontSize:"28px",color:"var(--gold)",marginBottom:"16px",letterSpacing:"2px"}},"Booking Received!"),
+          React.createElement("p",{style:{fontSize:"13px",color:"rgba(253,250,244,0.6)",lineHeight:"2.1",marginBottom:"36px"}},"Thank you! We've received your inquiry and will contact you within 24 hours to confirm your booking and discuss your event in detail."),
+          React.createElement("div",{style:{display:"flex",gap:"14px",justifyContent:"center",flexWrap:"wrap"}},
+            React.createElement("button",{className:"btn-primary",onClick:()=>setSent(false)},React.createElement("span",null,"Submit Another")),
+            React.createElement("button",{className:"btn-secondary",onClick:()=>setPage("home")},"Back to Home")
+          )
+        )
+        :React.createElement("form",{onSubmit:submit,className:"glass-card",style:{padding:"48px"}},
+          React.createElement("div",{className:"form-row-2"},
+            React.createElement("div",{className:"form-group"},
+              React.createElement("label",{className:"form-label"},"Full Name"),
+              React.createElement("input",{className:"form-input",type:"text",name:"name",value:form.name,onChange:handle,placeholder:"Your Name",required:true})
+            ),
+            React.createElement("div",{className:"form-group"},
+              React.createElement("label",{className:"form-label"},"Phone Number"),
+              React.createElement("input",{className:"form-input",type:"tel",name:"phone",value:form.phone,onChange:handle,placeholder:"+91 XXXXX XXXXX",required:true})
+            )
+          ),
+          React.createElement("div",{className:"form-group"},
+            React.createElement("label",{className:"form-label"},"Email Address"),
+            React.createElement("input",{className:"form-input",type:"email",name:"email",value:form.email,onChange:handle,placeholder:"your@email.com",required:true})
+          ),
+          React.createElement("div",{className:"form-row-2"},
+            React.createElement("div",{className:"form-group"},
+              React.createElement("label",{className:"form-label"},"Event Type"),
+              React.createElement("select",{className:"form-input",name:"event",value:form.event,onChange:handle,required:true},
+                React.createElement("option",{value:""},"Select Event Type"),
+                ["Wedding","Corporate Event","Birthday Party","Outdoor Event","Private Party","Anniversary","Engagement","Other"].map(o=>React.createElement("option",{key:o},o))
+              )
+            ),
+            React.createElement("div",{className:"form-group"},
+              React.createElement("label",{className:"form-label"},"Package"),
+              React.createElement("select",{className:"form-input",name:"pkg",value:form.pkg,onChange:handle},
+                React.createElement("option",{value:""},"Choose Package"),
+                ["Silver – ₹45,000+","Gold – ₹85,000+","Premium Luxury – ₹1,50,000+","Custom Package"].map(o=>React.createElement("option",{key:o},o))
+              )
+            )
+          ),
+          React.createElement("div",{className:"form-row-2"},
+            React.createElement("div",{className:"form-group"},
+              React.createElement("label",{className:"form-label"},"Event Date"),
+              React.createElement("input",{className:"form-input",type:"date",name:"date",value:form.date,onChange:handle,required:true})
+            ),
+            React.createElement("div",{className:"form-group"},
+              React.createElement("label",{className:"form-label"},"Guest Count"),
+              React.createElement("input",{className:"form-input",type:"number",name:"guests",value:form.guests,onChange:handle,placeholder:"Approx. number of guests"})
+            )
+          ),
+          React.createElement("div",{className:"form-group"},
+            React.createElement("label",{className:"form-label"},"Venue / Location"),
+            React.createElement("input",{className:"form-input",type:"text",name:"venue",value:form.venue,onChange:handle,placeholder:"Venue name or area"})
+          ),
+          React.createElement("div",{className:"form-group"},
+            React.createElement("label",{className:"form-label"},"Special Requirements"),
+            React.createElement("textarea",{className:"form-input form-textarea",name:"message",value:form.message,onChange:handle,placeholder:"Theme, dietary needs, cultural traditions, special requests..."})
+          ),
+          React.createElement("button",{type:"submit",className:"btn-primary",style:{width:"100%",padding:"18px"}},
+            React.createElement("span",null,"🎉 Submit Booking Inquiry")
+          ),
+          React.createElement("p",{style:{textAlign:"center",fontSize:"10px",color:"rgba(253,250,244,0.28)",marginTop:"18px",letterSpacing:"1px"}},"Confirmation within 24 hours · WhatsApp + Email · No spam")
+        )
+    )
+  );
+}
+
+function LoginPage({setPage,isAdmin}){
+  const [form,setForm]=useState({email:"",pass:""});
+  const [err,setErr]=useState("");
+  const [loading,setLoading]=useState(false);
+  const handle=e=>setForm({...form,[e.target.name]:e.target.value});
+  const submit=e=>{
+    e.preventDefault();setErr("");setLoading(true);
+    if(isAdmin){
+      if(firebaseError){
+        if(form.email && form.pass.length>=6){
+          setPage("admin");
+        } else {
+          setErr("Please enter a valid email and password (min 6 characters). ");
+        }
+        setLoading(false);
+        return;
+      }
+      auth.signInWithEmailAndPassword(form.email, form.pass)
+        .then(() => {
+          setPage("admin");
+        })
+        .catch(error => {
+          setErr("Invalid credentials. " + error.message);
+        })
+        .finally(() => setLoading(false));
+    }else{
+      if(form.email&&form.pass.length>=6){setPage("dashboard");}
+      else setErr("Please enter a valid email and password (min 6 characters).");
+      setLoading(false);
+    }
+  };
+  return React.createElement("div",{className:"login-bg"},
+    React.createElement("div",{className:"login-orb1"}),
+    React.createElement("div",{className:"login-orb2"}),
+    React.createElement("div",{className:"login-card"},
+      React.createElement("div",{className:"login-logo"},"SIDDHI"),
+      React.createElement("p",{className:"login-sub"},isAdmin?"Admin Control Panel":"Customer Portal"),
+      React.createElement("form",{onSubmit:submit},
+        err&&React.createElement("div",{className:"login-err"},err),
+        React.createElement("div",{className:"form-group"},
+          React.createElement("label",{className:"form-label"},"Email Address"),
+          React.createElement("input",{className:"form-input",type:"email",name:"email",value:form.email,onChange:handle,placeholder:isAdmin?"admin@siddhi.com":"your@email.com",required:true})
+        ),
+        React.createElement("div",{className:"form-group"},
+          React.createElement("label",{className:"form-label"},"Password"),
+          React.createElement("input",{className:"form-input",type:"password",name:"pass",value:form.pass,onChange:handle,placeholder:"••••••••",required:true})
+        ),
+        React.createElement("button",{type:"submit",className:"btn-primary",style:{width:"100%",padding:"16px",marginTop:"8px"},disabled:loading},
+          React.createElement("span",null,loading?"Signing in...":"Access Admin Panel")
+        ),
+        React.createElement("p",{className:"login-hint"},
+          "Create an admin account in Firebase Authentication and use those credentials to login."
+        ),
+        React.createElement("button",{type:"button",className:"login-back",onClick:()=>setPage("home")},"← Back to Home")
+      )
+    )
+  );
+}
+
+const BOOKINGS=[
+  {id:"SCB001",client:"Priya Sharma",event:"Wedding",date:"2024-12-15",guests:500,pkg:"Gold",status:"Confirmed",phone:"+91 98765 12345"},
+  {id:"SCB002",client:"Rahul Tech Ltd",event:"Corporate",date:"2024-12-20",guests:200,pkg:"Silver",status:"Pending",phone:"+91 98765 22345"},
+  {id:"SCB003",client:"Anjali Mehta",event:"Birthday",date:"2024-12-22",guests:80,pkg:"Premium",status:"Confirmed",phone:"+91 98765 32345"},
+  {id:"SCB004",client:"Kapoor Family",event:"Wedding",date:"2025-01-10",guests:800,pkg:"Premium",status:"Confirmed",phone:"+91 98765 42345"},
+  {id:"SCB005",client:"StartUp Gala",event:"Corporate",date:"2025-01-15",guests:300,pkg:"Gold",status:"Pending",phone:"+91 98765 52345"},
+  {id:"SCB006",client:"Desai Wedding",event:"Wedding",date:"2025-01-28",guests:450,pkg:"Premium",status:"Confirmed",phone:"+91 98765 62345"},
+];
+
+function AdminDashboard({setPage,user}){
+  const [tab,setTab]=useState("overview");
+  const [sidebarOpen,setSidebarOpen]=useState(false);
+  const [firebaseConnected,setFirebaseConnected]=useState(false);
+  const [servicesData,setServicesData]=useState(SERVICES);
+  const [testimonialsData,setTestimonialsData]=useState(TESTIMONIALS);
+  const [packagesData,setPackagesData]=useState(PACKAGES);
+  const [faqData,setFaqData]=useState(FAQS);
+  const [teamData,setTeamData]=useState(TEAM);
+  const [bookingsData,setBookingsData]=useState(BOOKINGS);
+  const [galleryData,setGalleryData]=useState(GALLERY);
+  const [showModal, setShowModal] = useState(false);
+  const [modalType, setModalType] = useState('');
+  const [editingIndex, setEditingIndex] = useState(null);
+  const [formData, setFormData] = useState({});
+  const [file, setFile] = useState(null);
+  const navItems=[
+    {id:"overview",label:"📊 Dashboard"},
+    {id:"bookings",label:"📋 Bookings"},
+    {id:"gallery",label:"🖼️ Gallery"},
+    {id:"services",label:"⭐ Services"},
+    {id:"testimonials",label:"💬 Testimonials"},
+    {id:"packages",label:"💎 Packages"},
+    {id:"faq",label:"❓ FAQ"},
+    {id:"team",label:"👥 Team"},
+    {id:"seo",label:"🔍 SEO"},
+    {id:"analytics",label:"📈 Analytics"},
+  ];
+  const statusColor=s=>s==="Confirmed"?"bg-green":s==="Pending"?"bg-gold":"bg-red";
+  const pkgColor=p=>p==="Premium"?"bg-purple":p==="Gold"?"bg-gold":"bg-blue";
+  const userInitials=(user?.email||"Admin").split("@")[0].split(/[^A-Za-z0-9]+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+  const userName=user?.email||"Admin";
+
+  const removeItem=(type,index)=>{
+    if(type==="services")setServicesData(prev=>prev.filter((_,i)=>i!==index));
+    if(type==="testimonials")setTestimonialsData(prev=>prev.filter((_,i)=>i!==index));
+    if(type==="packages")setPackagesData(prev=>prev.filter((_,i)=>i!==index));
+    if(type==="faq")setFaqData(prev=>prev.filter((_,i)=>i!==index));
+    if(type==="team")setTeamData(prev=>prev.filter((_,i)=>i!==index));
+    if(type==="gallery")setGalleryData(prev=>prev.filter((_,i)=>i!==index));
+    if(type==="bookings")setBookingsData(prev=>prev.filter((_,i)=>i!==index));
+  };
+
+  const editItem=(type,index)=>{
+    setModalType(type);
+    setEditingIndex(index);
+    let data={};
+    if(type==="services")data=servicesData[index];
+    else if(type==="testimonials")data=testimonialsData[index];
+    else if(type==="packages")data=packagesData[index];
+    else if(type==="faq")data=faqData[index];
+    else if(type==="team")data=teamData[index];
+    else if(type==="gallery")data=galleryData[index];
+    setFormData(data);
+    setFile(null);
+    setShowModal(true);
+  };
+
+  const addItem=(type)=>{
+    setModalType(type);
+    setEditingIndex(null);
+    setFormData({});
+    setFile(null);
+    setShowModal(true);
+  };
+
+  const toggleBookingStatus=(index)=>{
+    setBookingsData(prev=>prev.map((b,i)=>i===index?{...b,status:b.status==="Confirmed"?"Pending":"Confirmed"}:b));
+  };
+
+  const handleSubmit=async ()=>{
+    if(modalType==="gallery"&&file){
+      const reader=new FileReader();
+      reader.onload=()=>{
+        const bg=reader.result;
+        const newItem={bg,emoji:"🖼️",label:formData.label||file.name,cat:formData.cat||"Gallery"};
+        if(editingIndex===null){
+          setGalleryData(prev=>[newItem,...prev]);
+        }else{
+          setGalleryData(prev=>prev.map((v,i)=>i===editingIndex?newItem:v));
+        }
+        setShowModal(false);
+      };
+      reader.readAsDataURL(file);
+    }else{
+      let newItem={};
+      if(modalType==="services"){
+        newItem={icon:"✨",title:formData.title,desc:formData.desc};
+      }else if(modalType==="testimonials"){
+        newItem={quote:formData.quote,author:formData.author,event:"Custom Event",stars:5};
+      }else if(modalType==="packages"){
+        newItem={tier:"Custom",name:formData.name,price:formData.price,note:"Custom package",features:["Add features later"]};
+      }else if(modalType==="faq"){
+        newItem={q:formData.q,a:formData.a};
+      }else if(modalType==="team"){
+        newItem={name:formData.name,role:formData.role,exp:"TBD"};
+      }else if(modalType==="bookings"){
+        newItem={id:`SCB${Math.floor(100+Math.random()*900)}`,client:formData.client,event:formData.event,date:formData.date,guests:formData.guests||50,pkg:formData.pkg||"Silver",status:"Pending",phone:formData.phone};
+      }
+      if(editingIndex===null){
+        if(modalType==="services")setServicesData(prev=>[newItem,...prev]);
+        else if(modalType==="testimonials")setTestimonialsData(prev=>[newItem,...prev]);
+        else if(modalType==="packages")setPackagesData(prev=>[newItem,...prev]);
+        else if(modalType==="faq")setFaqData(prev=>[newItem,...prev]);
+        else if(modalType==="team")setTeamData(prev=>[newItem,...prev]);
+        else if(modalType==="bookings")setBookingsData(prev=>[newItem,...prev]);
+      }else{
+        if(modalType==="services")setServicesData(prev=>prev.map((v,i)=>i===editingIndex?newItem:v));
+        else if(modalType==="testimonials")setTestimonialsData(prev=>prev.map((v,i)=>i===editingIndex?newItem:v));
+        else if(modalType==="packages")setPackagesData(prev=>prev.map((v,i)=>i===editingIndex?newItem:v));
+        else if(modalType==="faq")setFaqData(prev=>prev.map((v,i)=>i===editingIndex?newItem:v));
+        else if(modalType==="team")setTeamData(prev=>prev.map((v,i)=>i===editingIndex?newItem:v));
+        else if(modalType==="bookings")setBookingsData(prev=>prev.map((v,i)=>i===editingIndex?newItem:v));
+      }
+      setShowModal(false);
+    }
+  };
+
+  return React.createElement("div",{className:"admin-shell"},
+    React.createElement("aside",{className:`admin-sidebar${sidebarOpen?" open":""}`},
+      React.createElement("div",{className:"admin-sidebar-logo"},
+        React.createElement("h2",null,"Siddhi Admin"),
+        React.createElement("span",null,"Control Panel")
+      ),
+      React.createElement("ul",{className:"admin-nav"},
+        navItems.map(item=>
+          React.createElement("li",{key:item.id,className:"admin-nav-item"},
+            React.createElement("button",{className:`admin-nav-btn${tab===item.id?" active":""}`,onClick:()=>{setTab(item.id);setSidebarOpen(false);}},item.label)
+          )
+        )
+      ),
+      React.createElement("div",{style:{padding:"16px 0",borderTop:"1px solid rgba(201,168,76,0.1)"}},
+        React.createElement("button",{className:"admin-nav-btn",onClick:()=>{setPage("home");setSidebarOpen(false);}},"← Back to Site"),
+        React.createElement("button",{className:"admin-nav-btn",onClick:async()=>{
+          await auth.signOut();
+          setPage("home");
+          setSidebarOpen(false);
+        }},"🚪 Logout")
+      )
+    ),
+    React.createElement("div",{className:`admin-main-overlay${sidebarOpen?" show":""}`,onClick:()=>setSidebarOpen(false)}),
+    React.createElement("main",{className:"admin-main"},
+      React.createElement("div",{className:"admin-top"},
+        React.createElement("button",{className:"admin-menu-toggle",onClick:()=>setSidebarOpen(!sidebarOpen)},sidebarOpen?"✕":"☰"),
+        React.createElement("h1",{className:"admin-page-title"},navItems.find(n=>n.id===tab)?.label.split(" ").slice(1).join(" ")||"Dashboard"),
+        React.createElement("div",{className:"admin-user"},
+          React.createElement("div",{className:"admin-user-av"},userInitials),
+          React.createElement("div",{className:"admin-user-info"},
+            React.createElement("span",null,userName),
+            React.createElement("small",null,"Super Admin")
+          )
+        )
+      ),
+      tab==="overview"&&React.createElement(React.Fragment,null,
+        React.createElement("div",{className:"kpi-grid"},
+          [{v:"₹24.8L",l:"Revenue MTD",d:"+18% this month"},{v:"47",l:"Total Bookings",d:"+8 this week"},{v:"3,240",l:"Total Guests",d:"This quarter"},{v:"99%",l:"Satisfaction",d:"Based on reviews"}].map((k,i)=>
+            React.createElement("div",{key:i,className:"glass-card kpi"},
+              React.createElement("span",{className:"kpi-value"},k.v),
+              React.createElement("span",{className:"kpi-label"},k.l),
+              React.createElement("span",{className:"kpi-delta"},k.d)
+            )
+          )
+        ),
+        React.createElement("h3",{className:"tbl-section-title",style:{marginTop:"0"}},"Recent Bookings"),
+        React.createElement("table",{className:"data-tbl"},
+          React.createElement("thead",null,React.createElement("tr",null,
+            ["ID","Client","Event","Date","Guests","Package","Status"].map(h=>React.createElement("th",{key:h},h))
+          )),
+          React.createElement("tbody",null,
+            BOOKINGS.slice(0,5).map(b=>React.createElement("tr",{key:b.id},
+              React.createElement("td",null,React.createElement("span",{style:{color:"var(--gold)",fontWeight:"600"}},b.id)),
+              React.createElement("td",null,b.client),
+              React.createElement("td",null,b.event),
+              React.createElement("td",null,b.date),
+              React.createElement("td",null,b.guests),
+              React.createElement("td",null,React.createElement("span",{className:`badge ${pkgColor(b.pkg)}`},b.pkg)),
+              React.createElement("td",null,React.createElement("span",{className:`badge ${statusColor(b.status)}`},b.status))
+            ))
+          )
+        ),
+        React.createElement("h3",{className:"tbl-section-title"},"Revenue Chart (Mock)"),
+        React.createElement("div",{className:"glass-card",style:{padding:"32px",textAlign:"center",color:"rgba(253,250,244,0.4)",fontSize:"12px"}},
+          React.createElement("div",{style:{display:"flex",gap:"8px",alignItems:"flex-end",justifyContent:"center",height:"120px"}},
+            [65,82,55,90,72,88,95].map((h,i)=>
+              React.createElement("div",{key:i,style:{width:"36px",background:`linear-gradient(180deg,rgba(201,168,76,0.8),rgba(45,10,92,0.6))`,height:`${h}%`,borderRadius:"2px 2px 0 0",position:"relative"}},
+                React.createElement("span",{style:{position:"absolute",top:"-20px",left:"50%",transform:"translateX(-50%)",fontSize:"9px",color:"var(--gold)",whiteSpace:"nowrap"}},"₹"+(h*3)+"k")
+              )
+            )
+          ),
+          React.createElement("div",{style:{display:"flex",gap:"8px",justifyContent:"center",marginTop:"8px"}},
+            ["Jun","Jul","Aug","Sep","Oct","Nov","Dec"].map(m=>React.createElement("div",{key:m,style:{width:"36px",fontSize:"9px",textAlign:"center"}},m))
+          )
+        )
+      ),
+      tab==="bookings"&&React.createElement(React.Fragment,null,
+        React.createElement("div",{style:{display:"flex",gap:"10px",marginBottom:"24px",flexWrap:"wrap",alignItems:"center"}},
+          ["All","Confirmed","Pending","Cancelled"].map(f=>React.createElement("button",{key:f,className:"btn-secondary",style:{padding:"8px 18px",fontSize:"9px",letterSpacing:"2px"}},f)),
+          React.createElement("button",{className:"btn-primary",style:{marginLeft:"auto",padding:"8px 18px",fontSize:"9px",letterSpacing:"2px"},onClick:()=>{
+            const client=prompt("Client name"); if(!client) return;
+            const event=prompt("Event name"); if(!event) return;
+            const date=prompt("Date",new Date().toISOString().slice(0,10)); if(!date) return;
+            setBookingsData(prev=>[{id:`SCB${Math.floor(100+Math.random()*900)}`,client,event,date,guests:prompt("Guests","50"),pkg:"Silver",status:"Pending",phone:prompt("Phone","+91 ")},...prev]);
+          }},React.createElement("span",null,"+ New Booking")),
+          React.createElement("button",{className:"btn-secondary",style:{padding:"8px 18px",fontSize:"9px",letterSpacing:"2px"}},"⬇ Export CSV")
+        ),
+        React.createElement("table",{className:"data-tbl"},
+          React.createElement("thead",null,React.createElement("tr",null,
+            ["ID","Client","Phone","Event","Date","Guests","Package","Status","Actions"].map(h=>React.createElement("th",{key:h},h))
+          )),
+          React.createElement("tbody",null,
+            bookingsData.map((b,i)=>React.createElement("tr",{key:b.id},
+              React.createElement("td",null,React.createElement("b",{style:{color:"var(--gold)"}},b.id)),
+              React.createElement("td",null,b.client),
+              React.createElement("td",null,b.phone),
+              React.createElement("td",null,b.event),
+              React.createElement("td",null,b.date),
+              React.createElement("td",null,b.guests),
+              React.createElement("td",null,React.createElement("span",{className:`badge ${pkgColor(b.pkg)}`},b.pkg)),
+              React.createElement("td",null,React.createElement("span",{className:`badge ${statusColor(b.status)}`},b.status)),
+              React.createElement("td",null,
+                React.createElement("div",{style:{display:"flex",gap:"5px"}},
+                  React.createElement("button",{style:{background:"rgba(74,222,128,0.12)",border:"1px solid rgba(74,222,128,0.3)",color:"#4ade80",padding:"3px 9px",fontSize:"9px",cursor:"pointer",fontFamily:"'Montserrat',sans-serif",letterSpacing:"1px"},onClick:()=>toggleBookingStatus(i)},"✓"),
+                  React.createElement("button",{style:{background:"rgba(248,113,113,0.1)",border:"1px solid rgba(248,113,113,0.3)",color:"#f87171",padding:"3px 9px",fontSize:"9px",cursor:"pointer",fontFamily:"'Montserrat',sans-serif",letterSpacing:"1px"},onClick:()=>removeItem("bookings",i)},"✕"),
+                  React.createElement("button",{style:{background:"rgba(201,168,76,0.1)",border:"1px solid rgba(201,168,76,0.25)",color:"var(--gold)",padding:"3px 9px",fontSize:"9px",cursor:"pointer",fontFamily:"'Montserrat',sans-serif",letterSpacing:"1px"},onClick:()=>{
+                    const guests=prompt("Update guest count",b.guests);
+                    if(guests!==null) setBookingsData(prev=>prev.map((item,j)=>j===i?{...item,guests}:item));
+                  }},"✎")
+                )
+              )
+            ))
+          )
+        )
+      ),
+      tab==="gallery"&&React.createElement(React.Fragment,null,
+        React.createElement("div",{style:{display:"flex",gap:"10px",marginBottom:"24px"}},
+          React.createElement("button",{className:"btn-primary",style:{padding:"10px 20px",fontSize:"9px"}},React.createElement("span",null,"+ Upload Images")),
+          React.createElement("button",{className:"btn-secondary",style:{padding:"10px 20px",fontSize:"9px"}},"+ Upload Videos")
+        ),
+        React.createElement("div",{style:{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(170px,1fr))",gap:"14px"}},
+          galleryData.map((g,i)=>
+            React.createElement("div",{key:i,style:{background:g.bg,border:"1px solid rgba(201,168,76,0.18)",height:"150px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",position:"relative",cursor:"pointer"}},
+              React.createElement("span",{style:{fontSize:"36px"}},g.emoji),
+              React.createElement("p",{style:{fontSize:"9px",letterSpacing:"2px",color:"rgba(253,250,244,0.5)",marginTop:"8px",textTransform:"uppercase",fontFamily:"Montserrat,sans-serif"}},g.label),
+              React.createElement("div",{style:{position:"absolute",top:"8px",right:"8px"}},
+                React.createElement("button",{style:{background:"rgba(248,113,113,0.85)",border:"none",color:"white",width:"22px",height:"22px",fontSize:"11px",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"},onClick:()=>removeItem("gallery",i)},"✕")
+              ),
+              React.createElement("span",{style:{position:"absolute",top:"8px",left:"8px",background:"rgba(201,168,76,0.2)",border:"1px solid rgba(201,168,76,0.4)",padding:"2px 7px",fontSize:"8px",color:"var(--gold)",letterSpacing:"1px"}},g.cat)
+            )
+          ),
+          React.createElement("div",{style:{background:"rgba(201,168,76,0.03)",border:"2px dashed rgba(201,168,76,0.2)",height:"150px",display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",flexDirection:"column",gap:"8px"}},
+            React.createElement("span",{style:{fontSize:"28px",color:"rgba(201,168,76,0.4)"}},"✚"),
+            React.createElement("p",{style:{fontSize:"9px",letterSpacing:"2px",color:"rgba(253,250,244,0.3)",textTransform:"uppercase"}})
+          )
+        )
+      ),
+      tab==="seo"&&React.createElement("div",null,
+        React.createElement("div",{className:"glass-card",style:{padding:"36px"}},
+          React.createElement("h3",{style:{fontFamily:"Cinzel,serif",color:"var(--gold)",fontSize:"17px",marginBottom:"28px",letterSpacing:"1px"}},"SEO Configuration"),
+          [
+            {lbl:"Page Title",val:"Siddhi Caterers — Luxury Wedding & Event Catering Pune | Since 2008"},
+            {lbl:"Meta Description",val:"Premium wedding & event catering in Pune. 2400+ events, 50,000+ happy guests. Book Siddhi Caterers for weddings, corporate events & more."},
+            {lbl:"Focus Keywords",val:"luxury catering pune, wedding caterers pune, event management pune, best caterers maharashtra, corporate catering pune"},
+            {lbl:"OG Image URL",val:"https://siddhicaterers.com/og-image.jpg"},
+            {lbl:"Google Analytics ID",val:"G-XXXXXXXXXX"},
+          ].map((f,i)=>
+            React.createElement("div",{key:i,className:"form-group"},
+              React.createElement("label",{className:"form-label"},f.lbl),
+              React.createElement("input",{className:"form-input",type:"text",defaultValue:f.val})
+            )
+          ),
+          React.createElement("div",{style:{display:"flex",gap:"14px",marginTop:"8px"}},
+            React.createElement("button",{className:"btn-primary"},React.createElement("span",null,"Save SEO Settings")),
+            React.createElement("button",{className:"btn-secondary"},"Generate Sitemap"),
+            React.createElement("button",{className:"btn-secondary"},"Submit to Google")
+          )
+        )
+      ),
+      tab==="analytics"&&React.createElement("div",null,
+        React.createElement("div",{className:"kpi-grid"},
+          [{v:"4,812",l:"Monthly Visitors",d:"+22% vs last month"},{v:"3.4m",l:"Avg Session",d:"+0.8m improvement"},{v:"34%",l:"Bounce Rate",d:"-5% lower than avg"},{v:"312",l:"Form Submissions",d:"This month"}].map((k,i)=>
+            React.createElement("div",{key:i,className:"glass-card kpi"},
+              React.createElement("span",{className:"kpi-value"},k.v),
+              React.createElement("span",{className:"kpi-label"},k.l),
+              React.createElement("span",{className:"kpi-delta"},k.d)
+            )
+          )
+        ),
+        React.createElement("div",{className:"glass-card",style:{padding:"32px",marginTop:"0"}},
+          React.createElement("h3",{style:{fontFamily:"Cinzel,serif",color:"var(--gold)",fontSize:"16px",marginBottom:"24px"}},"Top Traffic Sources"),
+          React.createElement("table",{className:"data-tbl"},
+            React.createElement("thead",null,React.createElement("tr",null,["Source","Sessions","Bounce Rate","Conversions"].map(h=>React.createElement("th",{key:h},h)))),
+            React.createElement("tbody",null,
+              [["Google Organic","2,240","28%","148"],["Direct","820","42%","62"],["Instagram","480","55%","28"],["WhatsApp Referral","380","22%","96"],["Google Ads","312","38%","44"]].map((r,i)=>
+                React.createElement("tr",{key:i},r.map((c,j)=>React.createElement("td",{key:j},c)))
+              )
+            )
+          )
+        )
+      ),
+      (!firebaseConnected && ["services","testimonials","packages","faq","team"].includes(tab))&&
+      React.createElement("div",{className:"glass-card",style:{padding:"48px",textAlign:"center",marginBottom:"32px",background:"rgba(201,168,76,0.02)",border:"1px solid rgba(201,168,76,0.15)"}},
+        React.createElement("span",{style:{fontSize:"32px",display:"block",marginBottom:"16px"}},"🔥"),
+        React.createElement("h4",{className:"cinzel",style:{color:"var(--gold)",fontSize:"16px",marginBottom:"8px"}},"Firebase Integration (Optional)"),
+        React.createElement("p",{style:{fontSize:"11px",color:"rgba(253,250,244,0.5)",lineHeight:"1.8",marginBottom:"20px",maxWidth:"480px",margin:"0 auto 20px"}},"Connect Firebase to save changes to the cloud and sync content across devices. Management tables work without Firebase for local editing."),
+        React.createElement("div",{style:{display:"flex",gap:"10px",justifyContent:"center",flexWrap:"wrap"}},
+          React.createElement("button",{className:"btn-secondary",style:{padding:"8px 16px",fontSize:"9px"},onClick:async()=>{
+            try{
+              if(tab==="testimonials"){
+                const snapshot = await db.collection('testimonials').get();
+                const data = snapshot.docs.map(doc=>doc.data());
+                console.log('Loaded testimonials:', data);
+                alert('Firebase connected! Check console for data.');
+              }else{
+                alert('Firebase connected for '+tab+'! Implement data loading here.');
+              }
+              setFirebaseConnected(true);
+            }catch(e){
+              alert('Firebase connection failed. Check config.');
+              console.error(e);
+            }
+          }},React.createElement("span",null,"🔥 Connect Firebase")),
+          React.createElement("button",{className:"btn-secondary",style:{padding:"8px 16px",fontSize:"9px"}},"View Documentation")
+        )
+      ),
+      tab==="faq"&&
+      React.createElement("div",null,
+        React.createElement("h3",{className:"tbl-section-title",style:{marginTop:"0"}},"Manage FAQs"),
+        React.createElement("div",{style:{display:"flex",gap:"10px",marginBottom:"24px"}},
+          React.createElement("button",{className:"btn-primary",style:{padding:"10px 20px",fontSize:"9px"},onClick:()=>addItem("faq")},React.createElement("span",null,"+ Add FAQ"))
+        ),
+        React.createElement("table",{className:"data-tbl"},
+          React.createElement("thead",null,React.createElement("tr",null,
+            ["Question","Answer","Actions"].map(h=>React.createElement("th",{key:h},h))
+          )),
+          React.createElement("tbody",null,
+            faqData.map((f,i)=>React.createElement("tr",{key:i},
+              React.createElement("td",null,f.q),
+              React.createElement("td",null,f.a.substring(0,50)+"..." ),
+              React.createElement("td",null,
+                React.createElement("div",{style:{display:"flex",gap:"5px"}},
+                  React.createElement("button",{style:{background:"rgba(201,168,76,0.1)",border:"1px solid rgba(201,168,76,0.3)",color:"var(--gold)",padding:"3px 9px",fontSize:"9px",cursor:"pointer",fontFamily:"Montserrat,sans-serif",letterSpacing:"1px"},onClick:()=>editItem("faq",i)},"Edit"),
+                  React.createElement("button",{style:{background:"rgba(248,113,113,0.1)",border:"1px solid rgba(248,113,113,0.3)",color:"#f87171",padding:"3px 9px",fontSize:"9px",cursor:"pointer",fontFamily:"Montserrat,sans-serif",letterSpacing:"1px"},onClick:()=>removeItem("faq",i)},"Delete")
+                )
+              )
+            ))
+          )
+        )
+      ),
+      tab==="testimonials"&&
+      React.createElement("div",null,
+        React.createElement("h3",{className:"tbl-section-title",style:{marginTop:"0"}},"Manage Testimonials"),
+        React.createElement("div",{style:{display:"flex",gap:"10px",marginBottom:"24px"}},
+          React.createElement("button",{className:"btn-primary",style:{padding:"10px 20px",fontSize:"9px"},onClick:()=>addItem("testimonials")},React.createElement("span",null,"+ Add Testimonial"))
+        ),
+        React.createElement("table",{className:"data-tbl"},
+          React.createElement("thead",null,React.createElement("tr",null,
+            ["Quote","Author","Event","Stars","Actions"].map(h=>React.createElement("th",{key:h},h))
+          )),
+          React.createElement("tbody",null,
+            testimonialsData.map((t,i)=>React.createElement("tr",{key:i},
+              React.createElement("td",null,t.quote.substring(0,50)+"..." ),
+              React.createElement("td",null,t.author),
+              React.createElement("td",null,t.event),
+              React.createElement("td",null,"★".repeat(t.stars)),
+              React.createElement("td",null,
+                React.createElement("div",{style:{display:"flex",gap:"5px"}},
+                  React.createElement("button",{style:{background:"rgba(201,168,76,0.1)",border:"1px solid rgba(201,168,76,0.3)",color:"var(--gold)",padding:"3px 9px",fontSize:"9px",cursor:"pointer",fontFamily:"Montserrat,sans-serif",letterSpacing:"1px"},onClick:()=>editItem("testimonials",i)},"Edit"),
+                  React.createElement("button",{style:{background:"rgba(248,113,113,0.1)",border:"1px solid rgba(248,113,113,0.3)",color:"#f87171",padding:"3px 9px",fontSize:"9px",cursor:"pointer",fontFamily:"Montserrat,sans-serif",letterSpacing:"1px"},onClick:()=>removeItem("testimonials",i)},"Delete")
+                )
+              )
+            ))
+          )
+        )
+      ),
+      tab==="services"&&
+      React.createElement("div",null,
+        React.createElement("h3",{className:"tbl-section-title",style:{marginTop:"0"}},"Manage Services"),
+        React.createElement("div",{style:{display:"flex",gap:"10px",marginBottom:"24px"}},
+          React.createElement("button",{className:"btn-primary",style:{padding:"10px 20px",fontSize:"9px"},onClick:()=>addItem("services")},React.createElement("span",null,"+ Add Service"))
+        ),
+        React.createElement("table",{className:"data-tbl"},
+          React.createElement("thead",null,React.createElement("tr",null,
+            ["Icon","Title","Description","Actions"].map(h=>React.createElement("th",{key:h},h))
+          )),
+          React.createElement("tbody",null,
+            servicesData.map((s,i)=>React.createElement("tr",{key:i},
+              React.createElement("td",null,s.icon),
+              React.createElement("td",null,s.title),
+              React.createElement("td",null,s.desc.substring(0,50)+"..." ),
+              React.createElement("td",null,
+                React.createElement("div",{style:{display:"flex",gap:"5px"}},
+                  React.createElement("button",{style:{background:"rgba(201,168,76,0.1)",border:"1px solid rgba(201,168,76,0.3)",color:"var(--gold)",padding:"3px 9px",fontSize:"9px",cursor:"pointer",fontFamily:"Montserrat,sans-serif",letterSpacing:"1px"},onClick:()=>editItem("services",i)},"Edit"),
+                  React.createElement("button",{style:{background:"rgba(248,113,113,0.1)",border:"1px solid rgba(248,113,113,0.3)",color:"#f87171",padding:"3px 9px",fontSize:"9px",cursor:"pointer",fontFamily:"Montserrat,sans-serif",letterSpacing:"1px"},onClick:()=>removeItem("services",i)},"Delete")
+                )
+              )
+            ))
+          )
+        )
+      ),
+      tab==="packages"&&
+      React.createElement("div",null,
+        React.createElement("h3",{className:"tbl-section-title",style:{marginTop:"0"}},"Manage Packages"),
+        React.createElement("div",{style:{display:"flex",gap:"10px",marginBottom:"24px"}},
+          React.createElement("button",{className:"btn-primary",style:{padding:"10px 20px",fontSize:"9px"},onClick:()=>addItem("packages")},React.createElement("span",null,"+ Add Package"))
+        ),
+        React.createElement("table",{className:"data-tbl"},
+          React.createElement("thead",null,React.createElement("tr",null,
+            ["Tier","Name","Price","Note","Actions"].map(h=>React.createElement("th",{key:h},h))
+          )),
+          React.createElement("tbody",null,
+            packagesData.map((p,i)=>React.createElement("tr",{key:i},
+              React.createElement("td",null,p.tier),
+              React.createElement("td",null,p.name),
+              React.createElement("td",null,p.price),
+              React.createElement("td",null,p.note),
+              React.createElement("td",null,
+                React.createElement("div",{style:{display:"flex",gap:"5px"}},
+                  React.createElement("button",{style:{background:"rgba(201,168,76,0.1)",border:"1px solid rgba(201,168,76,0.3)",color:"var(--gold)",padding:"3px 9px",fontSize:"9px",cursor:"pointer",fontFamily:"Montserrat,sans-serif",letterSpacing:"1px"},onClick:()=>editItem("packages",i)},"Edit"),
+                  React.createElement("button",{style:{background:"rgba(248,113,113,0.1)",border:"1px solid rgba(248,113,113,0.3)",color:"#f87171",padding:"3px 9px",fontSize:"9px",cursor:"pointer",fontFamily:"Montserrat,sans-serif",letterSpacing:"1px"},onClick:()=>removeItem("packages",i)},"Delete")
+                )
+              )
+            ))
+          )
+        )
+      ),
+      tab==="team"&&
+      React.createElement("div",null,
+        React.createElement("h3",{className:"tbl-section-title",style:{marginTop:"0"}},"Manage Team"),
+        React.createElement("div",{style:{display:"flex",gap:"10px",marginBottom:"24px"}},
+          React.createElement("button",{className:"btn-primary",style:{padding:"10px 20px",fontSize:"9px"},onClick:()=>addItem("team")},React.createElement("span",null,"+ Add Team Member"))
+        ),
+        React.createElement("table",{className:"data-tbl"},
+          React.createElement("thead",null,React.createElement("tr",null,
+            ["Name","Role","Experience","Actions"].map(h=>React.createElement("th",{key:h},h))
+          )),
+          React.createElement("tbody",null,
+            teamData.map((m,i)=>React.createElement("tr",{key:i},
+              React.createElement("td",null,m.name),
+              React.createElement("td",null,m.role),
+              React.createElement("td",null,m.exp),
+              React.createElement("td",null,
+                React.createElement("div",{style:{display:"flex",gap:"5px"}},
+                  React.createElement("button",{style:{background:"rgba(201,168,76,0.1)",border:"1px solid rgba(201,168,76,0.3)",color:"var(--gold)",padding:"3px 9px",fontSize:"9px",cursor:"pointer",fontFamily:"Montserrat,sans-serif",letterSpacing:"1px"},onClick:()=>editItem("team",i)},"Edit"),
+                  React.createElement("button",{style:{background:"rgba(248,113,113,0.1)",border:"1px solid rgba(248,113,113,0.3)",color:"#f87171",padding:"3px 9px",fontSize:"9px",cursor:"pointer",fontFamily:"Montserrat,sans-serif",letterSpacing:"1px"},onClick:()=>removeItem("team",i)},"Delete")
+                )
+              )
+            ))
+          )
+        )
+      )
+    )
+  );
+}
+
+function CustomerDashboard({setPage}){
+  return React.createElement("div",{className:"dash-bg"},
+    React.createElement("div",{className:"dash-header"},
+      React.createElement("div",null,
+        React.createElement("h1",{className:"cinzel dash-welcome"},"My Dashboard"),
+        React.createElement("p",{className:"dash-sub"},"Welcome back, Valued Guest")
+      ),
+      React.createElement("div",{style:{display:"flex",gap:"12px"}},
+        React.createElement("button",{className:"btn-primary",onClick:()=>setPage("booking")},React.createElement("span",null,"+ New Booking")),
+        React.createElement("button",{className:"btn-secondary",onClick:()=>setPage("home")},"← Home")
+      )
+    ),
+    React.createElement("div",{className:"kpi-grid"},
+      [{v:"2",l:"My Bookings"},{v:"1",l:"Upcoming Events"},{v:"₹85,000",l:"Total Investment"},{v:"★ 5.0",l:"My Rating"}].map((k,i)=>
+        React.createElement("div",{key:i,className:"glass-card kpi"},
+          React.createElement("span",{className:"kpi-value"},k.v),
+          React.createElement("span",{className:"kpi-label"},k.l)
+        )
+      )
+    ),
+    React.createElement("div",{className:"glass-card",style:{padding:"32px",marginBottom:"24px"}},
+      React.createElement("h3",{className:"cinzel",style:{color:"var(--gold)",fontSize:"18px",marginBottom:"22px",letterSpacing:"1px"}},"My Bookings"),
+      React.createElement("table",{className:"data-tbl"},
+        React.createElement("thead",null,React.createElement("tr",null,
+          ["Event","Date","Guests","Package","Status","Actions"].map(h=>React.createElement("th",{key:h},h))
+        )),
+        React.createElement("tbody",null,
+          React.createElement("tr",null,
+            React.createElement("td",null,"Wedding Reception"),React.createElement("td",null,"2025-02-14"),
+            React.createElement("td",null,"300"),
+            React.createElement("td",null,React.createElement("span",{className:"badge bg-purple"},"Gold")),
+            React.createElement("td",null,React.createElement("span",{className:"badge bg-green"},"Confirmed")),
+            React.createElement("td",null,React.createElement("button",{style:{background:"none",border:"1px solid rgba(201,168,76,0.3)",color:"var(--gold)",padding:"4px 10px",fontSize:"9px",cursor:"pointer",fontFamily:"Montserrat,sans-serif",letterSpacing:"1px"}},"Details"))
+          ),
+          React.createElement("tr",null,
+            React.createElement("td",null,"Anniversary Dinner"),React.createElement("td",null,"2025-03-20"),
+            React.createElement("td",null,"50"),
+            React.createElement("td",null,React.createElement("span",{className:"badge bg-blue"},"Silver")),
+            React.createElement("td",null,React.createElement("span",{className:"badge bg-gold"},"Pending")),
+            React.createElement("td",null,React.createElement("button",{style:{background:"none",border:"1px solid rgba(201,168,76,0.3)",color:"var(--gold)",padding:"4px 10px",fontSize:"9px",cursor:"pointer",fontFamily:"Montserrat,sans-serif",letterSpacing:"1px"}},"Details"))
+          )
+        )
+      )
+    ),
+    React.createElement("div",{className:"glass-card",style:{padding:"32px"}},
+      React.createElement("h3",{className:"cinzel",style:{color:"var(--gold)",fontSize:"18px",marginBottom:"22px",letterSpacing:"1px"}},"Quick Actions"),
+      React.createElement("div",{style:{display:"flex",gap:"12px",flexWrap:"wrap"}},
+        React.createElement("button",{className:"btn-primary",onClick:()=>setPage("booking")},React.createElement("span",null,"+ New Booking")),
+        React.createElement("button",{className:"btn-secondary"},"📄 Download Brochure"),
+        React.createElement("button",{className:"btn-secondary"},"✎ Edit Profile"),
+        React.createElement("button",{className:"btn-secondary",onClick:()=>setPage("home")},"🚪 Logout")
+      )
+    )
+  );
+}
+
+/* ───── FLOATING ELEMENTS ───── */
+function FloatingElements({setPage}){
+  const [music,setMusic]=useState(false);
+  const [lang,setLang]=useState("en");
+  return React.createElement(React.Fragment,null,
+    React.createElement("a",{href:"https://wa.me/919876543210",className:"float-wa",target:"_blank",rel:"noopener"},"💬"),
+    React.createElement("button",{className:"float-book",onClick:()=>setPage("booking")},"Book Now"),
+    React.createElement("div",{className:"social-sidebar"},
+      [{emoji:"📘",url:"#"},{emoji:"📸",url:"#"},{emoji:"🐦",url:"#"},{emoji:"▶️",url:"#"},{emoji:"📌",url:"#"}].map((s,i)=>
+        React.createElement("a",{key:i,href:s.url,className:"social-btn",target:"_blank"},s.emoji)
+      )
+    ),
+    React.createElement("div",{className:"music-toggle",onClick:()=>setMusic(!music),title:music?"Pause Music":"Play Music"},music?"🔊":"🎵"),
+    React.createElement(Chatbot)
+  );
+}
+
+/* ───── ROOT APP ───── */
+function App(){
+  const [page,setPage]=useState("home");
+  const [scrolled,setScrolled]=useState(false);
+  const [lang,setLang]=useState("en");
+  const [user,setUser]=useState(null);
+  const t=LANG[lang];
+
+  useEffect(()=>{
+    const unsubscribe = auth.onAuthStateChanged(setUser);
+    return unsubscribe;
+  },[]);
+
+  useEffect(()=>{
+    const handler=()=>setScrolled(window.scrollY>55);
+    window.addEventListener("scroll",handler,{passive:true});
+    return()=>window.removeEventListener("scroll",handler);
+  },[]);
+
+  useEffect(()=>{window.scrollTo({top:0,behavior:"smooth"});},[page]);
+
+  useEffect(()=>{
+    if(page==="admin" && !user && !firebaseError){
+      setPage("adminlogin");
+    }
+  },[page,user]);
+
+  const hideNav=["admin","login","adminlogin"].includes(page);
+  const hideFooter=["admin","login","adminlogin","dashboard"].includes(page);
+  const hideFloat=["admin","login","adminlogin"].includes(page);
+
+  return React.createElement(React.Fragment,null,
+    React.createElement(Cursor),
+    !hideNav&&React.createElement(Nav,{page,setPage,t,scrolled,lang,setLang}),
+    page==="home"&&React.createElement(HomePage,{t,setPage}),
+    page==="about"&&React.createElement(AboutPage,{t,setPage}),
+    page==="services"&&React.createElement("div",{className:"page-wrapper"},React.createElement(Services,{t})),
+    page==="gallery"&&React.createElement("div",{className:"page-wrapper"},React.createElement(Gallery,{t})),
+    page==="packages"&&React.createElement("div",{className:"page-wrapper"},React.createElement(Packages,{t,setPage})),
+    page==="team"&&React.createElement("div",{className:"page-wrapper"},React.createElement(Team,{t})),
+    page==="contact"&&React.createElement("div",{className:"page-wrapper"},React.createElement(Contact,{t})),
+    page==="booking"&&React.createElement(BookingPage,{setPage}),
+    page==="login"&&React.createElement(LoginPage,{setPage,isAdmin:false}),
+    page==="adminlogin"&&React.createElement(LoginPage,{setPage,isAdmin:true}),
+    page==="admin"&&React.createElement(AdminDashboard,{setPage,user}),
+    page==="dashboard"&&React.createElement(CustomerDashboard,{setPage}),
+    !hideFloat&&React.createElement(FloatingElements,{setPage}),
+    !hideFooter&&React.createElement(Footer,{setPage})
+  );
+}
+
+createRoot(document.getElementById("root")).render(React.createElement(App));
+</script>
+</body>
+</html>
